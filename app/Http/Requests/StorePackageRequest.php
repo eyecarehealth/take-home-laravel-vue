@@ -11,7 +11,7 @@ class StorePackageRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,8 +24,8 @@ class StorePackageRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'observations' => ['nullable', 'string'],
-            'exam_ids' => ['sometimes', 'array'],
-            'exam_ids.*' => ['integer', 'exists:exams,id'],
+            'exam_ids' => ['nullable', 'array'],
+            'exam_ids.*' => ['exists:exams,id'],
         ];
     }
 
@@ -34,7 +34,6 @@ class StorePackageRequest extends FormRequest
         return [
             'name.required' => 'O campo nome do pacote é obrigatório.',
             'name.string' => 'O nome do pacote deve ser uma string.',
-            'exam_ids.array' => 'Adicione ao menos 1 exame.',
             'exam_ids.*.exists' => 'Algum dos exames informados não existe no banco de dados.',
         ];
     }

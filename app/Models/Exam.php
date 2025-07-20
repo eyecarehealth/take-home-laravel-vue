@@ -24,6 +24,6 @@ class Exam extends Model
 
     public function packages(): BelongsToMany
     {
-        return $this->belongsToMany(Package::class, 'exam_package');
+        return $this->belongsToMany(Package::class);
     }
 }

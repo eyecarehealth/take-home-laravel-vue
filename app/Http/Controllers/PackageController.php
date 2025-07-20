@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePackageRequest;
 use App\Models\Package;
 use Illuminate\Http\Request;
 
@@ -16,33 +17,28 @@ class PackageController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StorePackageRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        $package = Package::create([
+            'name' => $data['name'],
+            'observations' => $data['observations'] ?? null
+        ]);
+
+        if (!empty($data['exam_ids'])) {
+            $package->exams()->attach($data['exam_ids']);
+        }
+
+        return response()->json($package->load('exams'), 201);
     }
 
     /**
      * Display the specified resource.
      */
     public function show(Package $package)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Package $package)
     {
         //
     }
