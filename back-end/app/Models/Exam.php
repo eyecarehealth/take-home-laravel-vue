@@ -15,6 +15,14 @@ class Exam extends Model
         'OE',
         'AO'
     ];
+    public const GROUPS = [
+        'individual',
+        'grupo 1',
+        'grupo 2',
+        'grupo 3',
+        'grupo 4',
+        'grupo 5'
+    ];
 
     protected $fillable = [
         'name',

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ExamPrintController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ExamController;
@@ -11,3 +12,5 @@ Route::get('/user', function (Request $request) {
 
 Route::apiResource('exams', ExamController::class);
 Route::apiResource('packages', PackageController::class);
+
+Route::post('/exams/print', ExamPrintController::class);
