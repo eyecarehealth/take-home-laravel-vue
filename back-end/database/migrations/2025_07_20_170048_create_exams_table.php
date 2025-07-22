@@ -13,7 +13,8 @@ return new class extends Migration {
         Schema::create('exams', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->enum('laterality', ['OD', 'OE', 'AO'])->nullable();
+            $table->unsignedTinyInteger('laterality')->nullable();
+            $table->unsignedTinyInteger('group')->default(0);
             $table->string('comment');
             $table->timestamps();
         });

@@ -8,17 +8,34 @@ use Illuminate\Http\Request;
 
 class PackageController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $perPage = (int) $request->query('per_page', 10);
+        if ($perPage < 1) {
+            $perPage = 10;
+        } elseif ($perPage > 100) {
+            $perPage = 100;
+        }
+
+        $packages = Package::with('exams')->paginate($perPage);
+
+        return response()->json([
+            'data' => $packages->items(),
+            'meta' => [
+                'current_page' => $packages->currentPage(),
+                'last_page' => $packages->lastPage(),
+                'per_page' => $packages->perPage(),
+                'total' => $packages->total(),
+                'from' => $packages->firstItem(),
+                'to' => $packages->lastItem(),
+            ],
+            'links' => [
+                'prev' => $packages->previousPageUrl(),
+                'next' => $packages->nextPageUrl(),
+            ],
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StorePackageRequest $request)
     {
         $data = $request->validated();
@@ -35,25 +52,11 @@ class PackageController extends Controller
         return response()->json($package->load('exams'), 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Package $package)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Package $package)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Package $package)
     {
         //

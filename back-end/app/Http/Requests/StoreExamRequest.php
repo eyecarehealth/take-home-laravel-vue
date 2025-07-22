@@ -23,8 +23,21 @@ class StoreExamRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'laterality' => ['nullable', 'in:OD,OE,AO'],
+            'laterality' => ['nullable', 'integer', 'in:1,2,3'],
             'comment' => ['required', 'string'],
+            'group' => ['required', 'integer', 'in:1,2,3,4,5,6'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'O nome do exame é obrigatório.',
+            'laterality.integer' => 'Valor inválido para Lateralidade.',
+            'laterality.in' => 'Valor inválido para Lateralidade.',
+            'comment.required' => 'O comentário é obrigatório.',
+            'group.integer' => 'Valor inválido para Grupo.',
+            'group.in' => 'Valor inválido para Grupo.',
         ];
     }
 }

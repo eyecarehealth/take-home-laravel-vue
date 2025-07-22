@@ -13,8 +13,9 @@ class ExamTest extends TestCase
     {
         $payload = [
             'name' => 'Exame de Vista',
-            'laterality' => 'OD',
-            'comment' => 'Exame do olho direito'
+            'laterality' => 1,
+            'comment' => 'Exame do olho direito',
+            'group' => 1,
         ];
 
         $response = $this->postJson('api/exams', $payload);
@@ -22,8 +23,9 @@ class ExamTest extends TestCase
         $response->assertCreated()
             ->assertJsonFragment([
                 'name' => 'Exame de Vista',
-                'laterality' => 'OD',
+                'laterality' => 1,
                 'comment' => 'Exame do olho direito',
+                'group' => 1,
             ]);
 
         $this->assertDatabaseHas('exams', $payload);
@@ -32,8 +34,9 @@ class ExamTest extends TestCase
     public function test_should_fail_to_create_without_name()
     {
         $payload = [
-            'laterality' => 'OD',
-            'comment' => 'Exame do olho direito'
+            'laterality' => 1,
+            'comment' => 'Exame do olho direito',
+            'group' => 1,
         ];
 
         $response = $this->postJson('api/exams', $payload);
@@ -46,12 +49,27 @@ class ExamTest extends TestCase
     {
         $payload = [
             'name' => 'Exame de Vista',
-            'laterality' => 'OD',
+            'laterality' => 1,
+            'group' => 1,
         ];
 
         $response = $this->postJson('api/exams', $payload);
 
         $response->assertStatus(422)
             ->assertJsonValidationErrors(['comment']);
+    }
+
+    public function test_should_fail_to_create_without_group()
+    {
+        $payload = [
+            'name' => 'Exame de Vista',
+            'laterality' => 1,
+            'comment' => 'Exame do olho direito',
+        ];
+
+        $response = $this->postJson('api/exams', $payload);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['group']);
     }
 }
