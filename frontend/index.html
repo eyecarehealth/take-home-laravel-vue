@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Solicitação de Exames Médicos</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+        <div id="app">
+            <div class="app-container">
+                <div class="header">
+                    <h1><i class="fas fa-file-medical me-2"></i>Sistema de Solicitação de Exames Médicos</h1>
+                    <p class="mb-0">Solicite exames avulsos ou pacotes pré-configurados para seus pacientes</p>
+                </div>
+                
+                <div class="container-fluid p-4">
+                    <div class="row">
+                        <!-- Coluna Esquerda - Seleção de Exames -->
+                        <div class="col-md-8">
+                            <div class="mb-4">
+                                <h2 class="section-title">
+                                    <i class="fas fa-search"></i>Selecionar Exame
+                                </h2>
+                                
+                                <div class="d-flex justify-content-between mb-3">
+                                    <div class="search-box w-50">
+                                        <i class="fas fa-search"></i>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            placeholder="Pesquisar exame..."
+                                            v-model="searchTerm"
+                                            @input="searchExams"
+                                        >
+                                    </div>
+                                    
+                                    <div class="d-flex gap-2 align-items-end">
+                                        <div>
+                                            <div class="select-label">Pacotes:</div>
+                                            <div class="select-container">
+                                                <select 
+                                                    class="package-select" 
+                                                    v-model="pacoteSelecionado"
+                                                >
+                                                    <option value="" disabled selected>Selecione um pacote</option>
+                                                    <option 
+                                                        v-for="pacote in pacotesDisponiveis" 
+                                                        :key="pacote.id" 
+                                                        :value="pacote.id"
+                                                    >
+                                                        {{ pacote.name }} ({{ pacote.exams.length }} exames)
+                                                    </option>
+                                                </select>
+                                                <button 
+                                                    class="btn btn-outline-primary" 
+                                                    @click="adicionarPacoteSelecionado"
+                                                    :disabled="!pacoteSelecionado"
+                                                >
+                                                    <i class="fas fa-plus me-1"></i> Adicionar
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <button class="btn btn-outline-secondary" @click="showCriarPacoteModal = true">
+                                            <i class="fas fa-plus me-1"></i> Novo Pacote
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div v-if="loadingExams" class="loading-indicator">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Carregando...</span>
+                                    </div>
+                                </div>
+                                
+                                <div v-else class="exame-grid">
+                                    <div 
+                                        v-for="exame in filteredExames" 
+                                        :key="exame.id"
+                                        class="exame-card"
+                                        :class="{ 'selected': exameSelecionado(exame.id) }"
+                                        @click="toggleExameSelecionado(exame)"
+                                    >
+                                        <h5 class="mb-1">{{ exame.name }}</h5>
+                                        <div class="d-flex justify-content-between align-items-center mt-2">
+                                            <span class="badge bg-light text-dark small">{{ exame.code }}</span>
+                                            <span class="group-badge">{{ exame.group || 'Grupo 1' }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Exames Solicitados -->
+                            <div class="pacote-section">
+                                <h2 class="section-title">
+                                    <i class="fas fa-clipboard-list"></i>Exames Solicitados
+                                </h2>
+                                
+                                <!-- Exames Avulsos -->
+                                <div v-if="examesAvulsos.length > 0">
+                                    <div class="pacote-header d-flex justify-content-between align-items-center">
+                                        <h4 class="mb-0">Exames Avulsos</h4>
+                                        <span class="badge bg-primary">{{ examesAvulsos.length }} exames</span>
+                                    </div>
+                                    
+                                    <div 
+                                        v-for="(exame, index) in examesAvulsos" 
+                                        :key="'avulso-'+index"
+                                        class="exame-item"
+                                    >
+                                        <div>
+                                            <strong>{{ exame.name }}</strong>
+                                            <div class="d-flex gap-2 mt-1">
+                                                <span class="lateralidade-badge">
+                                                    <i class="fas fa-eye me-1"></i>
+                                                    {{ formatLateralidade(exame.laterality) }}
+                                                </span>
+                                                <span class="group-badge">
+                                                    <i class="fas fa-print me-1"></i>
+                                                    {{ exame.group || 'Grupo 1' }}
+                                                </span>
+                                            </div>
+                                            <div v-if="exame.comment" class="small mt-1 text-info">
+                                                <i class="fas fa-comment me-1"></i> {{ exame.comment }}
+                                            </div>
+                                        </div>
+                                        <div class="actions">
+                                            <button 
+                                                class="btn btn-sm btn-outline-secondary action-btn"
+                                                @click="configurarExame(exame, 'avulso', index)"
+                                            >
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button 
+                                                class="btn btn-sm btn-outline-danger action-btn"
+                                                @click="removerExameAvulso(index)"
+                                            >
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="pacote-actions">
+                                        <button class="btn btn-sm btn-outline-danger" @click="examesAvulsos = []">
+                                            <i class="fas fa-trash me-1"></i> Limpar Exames Avulsos
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Pacotes Adicionados -->
+                                <div v-for="(pacote, pIndex) in pacotesSelecionados" :key="'pacote-'+pIndex" class="mt-4">
+                                    <div class="pacote-header d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h4 class="mb-0">{{ pacote.name }}</h4>
+                                            <div class="small text-muted">Pacote de exames</div>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-primary me-2">{{ pacote.exames.length }} exames</span>
+                                            <button 
+                                                class="btn btn-sm btn-outline-danger"
+                                                @click="removerPacote(pIndex)"
+                                            >
+                                                <i class="fas fa-trash me-1"></i> Remover
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div v-if="pacote.observations" class="pacote-observations">
+                                        <i class="fas fa-info-circle me-2"></i>{{ pacote.observations }}
+                                    </div>
+                                    
+                                    <div 
+                                        v-for="(exame, eIndex) in pacote.exames" 
+                                        :key="'pacote-exame-'+eIndex"
+                                        class="exame-item"
+                                    >
+                                        <div>
+                                            <strong>{{ exame.name }}</strong>
+                                            <div class="d-flex gap-2 mt-1">
+                                                <span class="lateralidade-badge">
+                                                    <i class="fas fa-eye me-1"></i>
+                                                    {{ formatLateralidade(exame.laterality) }}
+                                                </span>
+                                                <span class="group-badge">
+                                                    <i class="fas fa-print me-1"></i>
+                                                    {{ exame.group || 'Grupo 1' }}
+                                                </span>
+                                            </div>
+                                            <div v-if="exame.comment" class="small mt-1 text-info">
+                                                <i class="fas fa-comment me-1"></i> {{ exame.comment }}
+                                            </div>
+                                        </div>
+                                        <div class="actions">
+                                            <button 
+                                                class="btn btn-sm btn-outline-secondary action-btn"
+                                                @click="configurarExame(exame, 'pacote', pIndex, eIndex)"
+                                            >
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div v-if="examesAvulsos.length === 0 && pacotesSelecionados.length === 0" class="text-center py-4 text-muted">
+                                    <i class="fas fa-inbox fa-2x mb-2"></i>
+                                    <p>Nenhum exame selecionado</p>
+                                    <p class="small">Selecione exames avulsos ou pacotes para começar</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Coluna Direita - Configuração e Visualização -->
+                        <div class="col-md-4">
+                            <!-- Configuração de Exame -->
+                            <div class="config-panel">
+                                <h3 class="preview-title">
+                                    <i class="fas fa-cogs me-2"></i>Configurar Exame
+                                </h3>
+                                
+                                <div v-if="exameEmEdicao">
+                                    <div class="mb-3">
+                                        <label class="form-label">Exame</label>
+                                        <input type="text" class="form-control" :value="exameEmEdicao.name" readonly>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Lateralidade</label>
+                                        <select class="form-select" v-model="exameEmEdicao.laterality">
+                                            <option value="AO">Ambos os olhos</option>
+                                            <option value="OD">Olho direito</option>
+                                            <option value="OE">Olho esquerdo</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Comentário</label>
+                                        <textarea 
+                                            class="form-control" 
+                                            rows="3" 
+                                            v-model="exameEmEdicao.comment"
+                                            placeholder="Adicione comentários sobre este exame..."
+                                        ></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Grupo de Impressão</label>
+                                        <select class="form-select" v-model="exameEmEdicao.group">
+                                            <option value="Individual">Individual</option>
+                                            <option value="Grupo 1">Grupo 1</option>
+                                            <option value="Grupo 2">Grupo 2</option>
+                                            <option value="Grupo 3">Grupo 3</option>
+                                            <option value="Grupo 4">Grupo 4</option>
+                                            <option value="Grupo 5">Grupo 5</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-secondary" @click="cancelarEdicao">
+                                            Cancelar
+                                        </button>
+                                        <button class="btn btn-custom" @click="salvarConfiguracao">
+                                            Salvar Alterações
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div v-else class="text-center py-4 text-muted">
+                                    <i class="fas fa-cogs fa-2x mb-3"></i>
+                                    <p>Selecione um exame para configurar</p>
+                                    <p class="small">Clique no ícone de edição ao lado de um exame para configurá-lo</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Visualização de Solicitação -->
+                            <div class="preview-container mt-4">
+                                <h3 class="preview-title">
+                                    <i class="fas fa-print me-2"></i>Visualizar Solicitação
+                                </h3>
+                                
+                                <div v-if="examesAvulsos.length > 0 || pacotesSelecionados.length > 0">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <button class="btn btn-custom w-100 me-2" @click="enviarSolicitacao">
+                                            <i class="fas fa-paper-plane me-1"></i> Enviar Solicitação
+                                        </button>
+                                        <button class="btn btn-outline-primary" @click="showPDFPreview = true">
+                                            <i class="fas fa-eye me-1"></i> Pré-visualizar
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="small text-muted mb-2">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Os exames serão agrupados por "Grupo de Impressão" no PDF
+                                    </div>
+                                    
+                                    <div v-if="showPDFPreview" class="pdf-preview">
+                                        <div v-for="(grupo, grupoNome) in examesAgrupados" :key="grupoNome" class="pdf-group">
+                                            <div class="pdf-header">
+                                                <div class="pdf-title">Solicitação de Exames Médicos</div>
+                                                <div>Grupo: {{ grupoNome }}</div>
+                                            </div>
+                                            
+                                            <div class="paciente-info">
+                                                <div><strong>Paciente:</strong> {{ paciente.nome || 'Maria Silva Santos' }}</div>
+                                                <div><strong>Idade:</strong> {{ paciente.idade || '45 anos' }}</div>
+                                                <div><strong>Médico:</strong> {{ medico.nome || 'Dr. Carlos Mendes' }}</div>
+                                                <div><strong>Data:</strong> {{ dataAtual }}</div>
+                                            </div>
+                                            
+                                            <table class="exame-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Exame</th>
+                                                        <th>Código</th>
+                                                        <th>Lateralidade</th>
+                                                        <th>Comentários</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr v-for="(exame, index) in grupo" :key="index">
+                                                        <td>{{ exame.name }}</td>
+                                                        <td>{{ exame.code || exame.codigo }}</td>
+                                                        <td>{{ formatLateralidade(exame.laterality) }}</td>
+                                                        <td>{{ exame.comment || '-' }}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div v-else class="text-center py-4 text-muted">
+                                    <i class="fas fa-file-medical fa-2x mb-3"></i>
+                                    <p>Adicione exames para visualizar a solicitação</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-custom btn-lg rounded-pill floating-btn" @click="enviarSolicitacao">
+                <i class="fas fa-paper-plane me-1"></i> Finalizar Solicitação
+            </button>
+            <div class="modal-mask" v-if="showCriarPacoteModal">
+                <div class="modal-container">
+                    <div class="modal-header">
+                        <h3>Criar Novo Pacote</h3>
+                        <button type="button" class="btn-close" @click="showCriarPacoteModal = false"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nome do Pacote</label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                placeholder="Ex: Check-up Oftalmológico"
+                                v-model="novoPacote.name"
+                            >
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Observações</label>
+                            <textarea 
+                                class="form-control" 
+                                rows="3" 
+                                v-model="novoPacote.observations"
+                                placeholder="Adicione observações sobre este pacote..."
+                            ></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Selecionar Exames</label>
+                            <div class="exame-grid">
+                                <div 
+                                    v-for="exame in examesDisponiveis" 
+                                    :key="'novo-'+exame.id"
+                                    class="exame-card"
+                                    :class="{ 'selected': novoPacoteExames.includes(exame.id) }"
+                                    @click="toggleExameNovoPacote(exame)"
+                                >
+                                    <h5 class="mb-1">{{ exame.name }}</h5>
+                                    <div class="d-flex justify-content-between align-items-center mt-2">
+                                        <span class="badge bg-light text-dark small">{{ exame.code }}</span>
+                                        <span class="group-badge">{{ exame.group || 'Grupo 1' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary me-2" @click="showCriarPacoteModal = false">Cancelar</button>
+                        <button class="btn btn-custom" @click="salvarNovoPacote">
+                            <i class="fas fa-save me-1"></i> Salvar Pacote
+                        </button>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

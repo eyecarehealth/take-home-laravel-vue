@@ -1,0 +1,9 @@
+
+
+services:
+  frontend:
+    build: .
+    container_name: exames_frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
