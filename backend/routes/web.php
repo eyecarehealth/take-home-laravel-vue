@@ -6,8 +6,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/api/hello', function () {
-    return response()->json(['message' => 'Olá do backend Laravel!']);
+Route::get('/sanctum/csrf-cookie', function () {
+    return response()->json(['message' => 'CSRF cookie set']);
 });
 
-
+Route::fallback(function () {
+    return view('welcome');
+});
