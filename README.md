@@ -186,3 +186,40 @@ Não preocupe em criar os dados de paciente e médico, você mockar esses dados 
 * Design pattern aplicados à lógica
 * Rotas de API para as ações do sistema
 
+
+## Executando com Docker
+
+Requisitos: Docker 24+, Docker Compose Plugin
+
+```bash
+cp laravel/.env.example laravel/.env
+# ajuste as variáveis de banco conforme necessário
+
+# subir containers
+```docker compose up -d --build```
+
+A stack sobe os serviços:
+- `app`: PHP-FPM executando o Laravel
+- `web`: nginx servindo a API em http://localhost:8000
+- `frontend`: build do Vue hospedado em http://localhost:8080
+- `db`: MySQL 8 (exposto em 33060)
+
+Rodar migrações/seeders (caso entrypoint não execute):
+```bash
+docker compose exec app php artisan migrate --seed
+```
+
+Rodar testes backend:
+```bash
+docker compose exec app php artisan test
+```
+
+Rodar build do frontend:
+```bash
+docker compose exec frontend sh -c "npm install && npm run build"
+```
+
+Para desligar:
+```bash
+docker compose down
+```
