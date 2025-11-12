@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: 123
+      MYSQL_DATABASE: eyecarehealth
+      MYSQL_USER: eyecarehealth
+      MYSQL_PASSWORD: 123
+    ports:
+      - "33017:3306"
+
+  php:
+    build:
+      context: .
+      dockerfile: ./docker/php/Dockerfile
+    command: php artisan serve --host=0.0.0.0
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      - PHP_MEMORY_LIMIT=256M
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
