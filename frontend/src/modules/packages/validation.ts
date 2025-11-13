@@ -18,8 +18,6 @@ export const CreatePackageSchema = z.object({
 
 export const AddExamToPackageSchema = z.object({
   exam: z.string().trim().nonempty(),
-  laterality: z
-    .string()
-    .refine((value) => Object.keys(Laterality).includes(value)),
+  laterality: z.string().optional(),
   comment: z.string().trim().nonempty(),
 });

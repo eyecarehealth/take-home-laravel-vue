@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property-read int $id
@@ -15,6 +16,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class Exam extends Model
 {
+    public function packages(): BelongsToMany
+    {
+        return $this->belongsToMany(Package::class, 'packages_exams');
+    }
+
     /**
      * @return array<string, string>
      */

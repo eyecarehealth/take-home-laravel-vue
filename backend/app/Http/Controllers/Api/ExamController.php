@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Actions\Exam\DestroyExam;
-use App\Actions\Exam\StoreExam;
+use App\Actions\Exam\DestroyPackage;
+use App\Actions\Exam\StorePackage;
 use App\Http\FormRequests\Api\SaveExamFormRequest;
 use App\Http\Resources\ExamResource;
 use App\Repositories\ExamRepository;
@@ -23,7 +23,7 @@ final readonly class ExamController
     public function store(
         SaveExamFormRequest $request,
         ExamRepository $repository,
-        StoreExam $action
+        StorePackage $action
     ): Response {
         $item = $action->handle($repository, $request->validated());
 
@@ -36,8 +36,8 @@ final readonly class ExamController
 
     public function destroy(
         ExamRepository $repository,
-        DestroyExam $action,
-        int $id
+        DestroyPackage $action,
+        int            $id
     ): Response {
         $action->handle($repository, $id);
 

@@ -9,3 +9,9 @@ Route::apiResource(
     controller: App\Http\Controllers\Api\ExamController::class,
     options: ['only' => ['index', 'store', 'destroy']],
 );
+
+Route::apiResource(
+    name: 'packages',
+    controller: App\Http\Controllers\Api\PackageController::class,
+    options: ['only' => ['index', 'store', 'destroy']],
+);

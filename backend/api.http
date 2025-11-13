@@ -11,3 +11,7 @@ Content-Type: application/json
 ### Remover exame
 DELETE http://localhost:8000/api/exams/15
 Content-Type: application/json
+
+### Listar pacotes de exames
+GET http://localhost:8000/api/packages
+Content-Type: application/json
