@@ -1,0 +1,11 @@
+### Listar exames
+GET http://localhost:8000/api/exams
+Content-Type: application/json
+
+### Criar novo exame
+POST http://localhost:8000/api/exams
+Content-Type: application/json
+
+{
+    "name": "rodrigo"
+}
