@@ -2,7 +2,7 @@
 import ModalTitle from "@/modules/shared/components/atoms/Modal/ModalTitle.vue";
 import ModalClose from "@/modules/shared/components/atoms/Modal/ModalClose.vue";
 
-const { title } = defineProps<{ title: string }>();
+defineProps<{ title: string }>();
 </script>
 
 <template>

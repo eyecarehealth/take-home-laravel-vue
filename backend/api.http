@@ -6,6 +6,8 @@ Content-Type: application/json
 POST http://localhost:8000/api/exams
 Content-Type: application/json
 
-{
-    "name": "rodrigo"
-}
+{"name": "base"}
+
+### Remover exame
+DELETE http://localhost:8000/api/exams/15
+Content-Type: application/json

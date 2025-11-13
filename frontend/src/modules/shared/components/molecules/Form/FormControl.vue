@@ -3,7 +3,7 @@ import FormLabel from "@/modules/shared/components/atoms/Form/FormLabel.vue";
 import FormInput from "@/modules/shared/components/atoms/Form/FormInput.vue";
 import FormError from "@/modules/shared/components/atoms/Form/FormError.vue";
 
-const { label, name, errors, value } = defineProps<{
+defineProps<{
   label: string;
   name: any;
   errors?: string;

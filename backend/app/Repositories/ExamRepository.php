@@ -20,6 +20,11 @@ final readonly class ExamRepository implements Repository
         return $this->builder()->create($data);
     }
 
+    public function delete(int $id): void
+    {
+        $this->builder()->where('id', $id)->delete();
+    }
+
     public function builder(): Builder
     {
         return Exam::query();

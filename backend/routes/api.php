@@ -7,5 +7,5 @@ use Illuminate\Support\Facades\Route;
 Route::apiResource(
     name: 'exams',
     controller: App\Http\Controllers\Api\ExamController::class,
-    options: ['only' => ['index', 'store']],
+    options: ['only' => ['index', 'store', 'destroy']],
 );

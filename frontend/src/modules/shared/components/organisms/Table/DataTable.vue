@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import TableHeader from "../../atoms/Table/TableHeader.vue";
-
-interface Column {
-  key: string;
-  title: string;
-  width?: string;
-}
+import { Column } from "@/modules/shared/components/atoms/Table/types";
 
 defineProps<{
   columns: Column[];

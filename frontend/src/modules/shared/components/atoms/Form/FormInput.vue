@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { hasError, value } = defineProps<{
+defineProps<{
   hasError?: boolean;
   value: string;
 }>();

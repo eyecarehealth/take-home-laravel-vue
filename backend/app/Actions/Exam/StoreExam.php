@@ -7,7 +7,7 @@ namespace App\Actions\Exam;
 use App\Models\Exam;
 use App\Repositories\ExamRepository;
 
-final readonly class CreateExam
+final readonly class StoreExam
 {
     public function handle(ExamRepository $repository, array $data): Exam
     {

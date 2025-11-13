@@ -4,7 +4,7 @@ import ModalContent from "@/modules/shared/components/atoms/Modal/ModalContent.v
 import ModalHeader from "@/modules/shared/components/molecules/Modal/ModalHeader.vue";
 import DefaultButton from "@/modules/shared/components/atoms/Button/DefaultButton.vue";
 
-const { show, title } = defineProps<{
+defineProps<{
   show: boolean;
   title: string;
 }>();

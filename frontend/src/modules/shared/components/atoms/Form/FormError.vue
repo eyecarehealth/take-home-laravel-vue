@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { errors } = defineProps<{ errors?: string }>();
+defineProps<{ errors?: string }>();
 </script>
 
 <template>
