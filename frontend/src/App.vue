@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <main>
-      <div class="text-red-200">oi</div>
+      <RouterView />
     </main>
   </div>
 </template>
