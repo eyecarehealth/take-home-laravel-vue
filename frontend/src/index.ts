@@ -1,6 +1,6 @@
-import Vue from "vue";
-import App from "./App.vue";
 import "./app.css";
+import Vue from "vue";
+import App from "@/modules/main/views/App.vue";
 import { VueQueryPlugin } from "@tanstack/vue-query";
 import { createPinia, PiniaVuePlugin } from "pinia";
 import router from "./router";

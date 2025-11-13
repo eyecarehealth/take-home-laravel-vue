@@ -21,7 +21,9 @@ const exams = ref<Exam[]>(
 
 <template>
   <PageTemplate title="Lista de Exames">
-    <DefaultButton @click="store.showModal">Abrir modal</DefaultButton>
+    <template v-slot:header-right>
+      <DefaultButton @click="store.showModal">Cadastrar Exame</DefaultButton>
+    </template>
     <CreateExamModal />
     <ExamsList :exams="exams" />
   </PageTemplate>

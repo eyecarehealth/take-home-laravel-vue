@@ -8,10 +8,13 @@ defineProps<{
 <template>
   <section class="bg-white">
     <div class="container mx-auto">
-      <div class="flex flex-wrap -mx-4">
+      <div class="flex flex-wrap">
         <div class="w-full px-4">
-          <h1 class="text-3xl font-bold mb-8">{{ title }}</h1>
-          <slot></slot>
+          <div class="flex mb-4 py-3 gap-4 items-center">
+            <h2 class="text-3xl font-bold grow-1">{{ title }}</h2>
+            <slot name="header-right"></slot>
+          </div>
+          <slot />
         </div>
       </div>
     </div>
