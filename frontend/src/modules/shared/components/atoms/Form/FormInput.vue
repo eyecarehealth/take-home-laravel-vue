@@ -3,6 +3,12 @@ defineProps<{
   hasError?: boolean;
   value: string;
 }>();
+
+const emits = defineEmits(["input"]);
+
+const onInput = (e: any) => {
+  emits("input", e.target.value);
+};
 </script>
 
 <template>
@@ -19,6 +25,6 @@ defineProps<{
     ]"
     v-bind="$props"
     :value="value"
-    @input="(e) => $emit('input', e.target.value)"
+    @input="onInput"
   />
 </template>

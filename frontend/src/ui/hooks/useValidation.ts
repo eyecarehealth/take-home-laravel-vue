@@ -6,14 +6,12 @@ type UseValidationOptions<T> = {
   initialValues?: Partial<z.input<T>>;
 };
 
-export function useValidation<T extends z.ZodSchema>({
+export function useValidation<T extends z.ZodObject>({
   schema,
   initialValues,
 }: UseValidationOptions<T>) {
-  const values = reactive<Record<keyof z.input<T>, string>>(
-    initialValues ?? {}
-  );
-  const errors = reactive<Record<keyof z.input<T>, string[]>>({});
+  const values = reactive<z.input<T>>(initialValues ?? ({} as any));
+  const errors = reactive<Record<keyof z.input<T>, string[]>>({} as any);
   const isSubmitting = ref(false);
   const keys = [...schema.keyof().options];
 
@@ -30,11 +28,18 @@ export function useValidation<T extends z.ZodSchema>({
       if (error instanceof z.ZodError) {
         const fieldErrors = z.flattenError(error).fieldErrors;
         for (const key in fieldErrors) {
-          set(errors, key, fieldErrors[key]);
+          set(errors, key, fieldErrors[key as keyof typeof fieldErrors]);
         }
       }
     } finally {
       isSubmitting.value = false;
+    }
+  };
+
+  const clear = () => {
+    for (const key of Object.keys(values)) {
+      set(values, key, "");
+      set(errors, key, []);
     }
   };
 
@@ -43,5 +48,6 @@ export function useValidation<T extends z.ZodSchema>({
     handleSubmit,
     values,
     errors,
+    clear,
   };
 }

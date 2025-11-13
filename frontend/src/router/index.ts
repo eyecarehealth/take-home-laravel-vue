@@ -1,5 +1,6 @@
 import VueRouter from "vue-router";
 import ExamsPage from "../modules/exams/views/ExamsView.vue";
+import PackagesPage from "../modules/packages/views/PackagesView.vue";
 
 const router = new VueRouter({
   mode: "history",
@@ -14,6 +15,11 @@ const router = new VueRouter({
       path: "/exams",
       name: "exams",
       component: ExamsPage,
+    },
+    {
+      path: "/packages",
+      name: "packages",
+      component: PackagesPage,
     },
     // {
     //   path: "/about",

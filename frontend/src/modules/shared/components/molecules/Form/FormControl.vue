@@ -11,6 +11,10 @@ defineProps<{
 }>();
 
 const emits = defineEmits(["input"]);
+
+const onInput = (val: string) => {
+  emits("input", val);
+};
 </script>
 
 <template>
@@ -18,7 +22,7 @@ const emits = defineEmits(["input"]);
     <FormLabel :for="name" :has-error="!!errors">{{ label }}</FormLabel>
     <FormInput
       :value="value"
-      @input="(val) => emits('input', val)"
+      @input="onInput"
       :id="name"
       :has-error="!!errors"
     />
