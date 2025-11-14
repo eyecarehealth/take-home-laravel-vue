@@ -15,3 +15,5 @@ Route::apiResource(
     controller: App\Http\Controllers\Api\PackageController::class,
     options: ['only' => ['index', 'store', 'destroy']],
 );
+
+Route::get('request-exam', App\Http\Controllers\Api\RequestExamController::class);
