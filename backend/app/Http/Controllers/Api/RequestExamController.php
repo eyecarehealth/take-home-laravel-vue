@@ -6,10 +6,11 @@ namespace App\Http\Controllers\Api;
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Symfony\Component\HttpFoundation\Response;
 
 final readonly class RequestExamController
 {
-    public function __invoke(): void
+    public function __invoke(): Response
     {
         $data = request()->toArray();
 
@@ -53,6 +54,10 @@ final readonly class RequestExamController
         $dompdf->loadHtml(view('request-pdf.main', ['groups' => $grouped])->render());
         $dompdf->setPaper('A4');
         $dompdf->render();
-        $dompdf->stream('solicitacao_exames.pdf', ['Attachment' => false]);
+
+        $name = 'solicitacao_exames_'.uniqid().'.pdf';
+        file_put_contents(storage_path('app/public/request-exams/'.$name), $dompdf->output());
+
+        return jsend(['url' => url('storage/request-exams/'.$name)], 'success', 201);
     }
 }

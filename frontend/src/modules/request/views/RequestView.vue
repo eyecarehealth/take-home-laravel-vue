@@ -8,6 +8,7 @@ import { lateralityLabels } from "@/domain/enum/laterality.enum";
 import DefaultButton from "@/modules/shared/components/atoms/Button/DefaultButton.vue";
 import FormControlSelect from "@/modules/shared/components/molecules/Form/FormControlSelect.vue";
 import FormControl from "@/modules/shared/components/molecules/Form/FormControl.vue";
+import { JSendResponse } from "@/infrastructure/http/jsend";
 
 const detached = reactive({});
 const detachedObservations = ref("");
@@ -37,7 +38,7 @@ const onAddPackage = (p: Package) => {
   });
 };
 
-const submit = () => {
+const submit = async () => {
   const payload = {
     detached: {
       observations: detachedObservations.value,
@@ -54,7 +55,21 @@ const submit = () => {
     ),
   };
 
-  console.log(JSON.stringify(payload, null, 2));
+  try {
+    const response = await fetch("//localhost:8000/api/request-exams", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const json = (await response.json()) as JSendResponse<{ url: string }>;
+
+    const url = json.data.url;
+
+    window.open(url, "_blank");
+  } catch {}
 };
 </script>
 

@@ -16,4 +16,7 @@ Route::apiResource(
     options: ['only' => ['index', 'store', 'destroy']],
 );
 
-Route::get('request-exam', App\Http\Controllers\Api\RequestExamController::class);
+Route::post(
+    uri: 'request-exams',
+    action: App\Http\Controllers\Api\RequestExamController::class,
+);
