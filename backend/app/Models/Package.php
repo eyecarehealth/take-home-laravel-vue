@@ -19,7 +19,9 @@ final class Package extends Model
 {
     public function exams(): BelongsToMany
     {
-        return $this->belongsToMany(Exam::class, 'packages_exams');
+        return $this
+            ->belongsToMany(Exam::class, 'packages_exams')
+            ->withPivot(['laterality', 'comment', 'group']);
     }
 
     /**

@@ -12,7 +12,7 @@ final class SavePackageFormRequest extends ApiFormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'observations' => ['string'],
+            'observations' => ['string', 'nullable'],
             'exams' => ['required', 'array', 'min:1'],
             'exams.*.exam_id' => ['required', 'numeric', 'exists:exams,id'],
             'exams.*.laterality' => ['required', 'nullable', new In(['OD', 'OE', 'AO'])],

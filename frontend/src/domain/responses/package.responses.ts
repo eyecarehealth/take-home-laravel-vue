@@ -7,6 +7,9 @@ export type ListPackagesResponse = JSendResponse<{
     exams: Array<{
       id: number;
       name: string;
+      comment?: string;
+      group?: string | null;
+      laterality?: string | null;
       createdAt: string;
       updatedAt: string;
     }>;
@@ -22,6 +25,9 @@ export type CreatePackageResponse = JSendResponse<{
     exams: Array<{
       id: number;
       name: string;
+      comment?: string;
+      group?: string | null;
+      laterality?: string | null;
       createdAt: string;
       updatedAt: string;
     }>;

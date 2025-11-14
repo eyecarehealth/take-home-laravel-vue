@@ -7,7 +7,7 @@ POST http://localhost:8000/api/exams
 Content-Type: application/json
 
 {
-    "name": "base"
+    "name": "exam"
 }
 
 ### Remover exame
@@ -23,8 +23,8 @@ POST http://localhost:8000/api/packages
 Content-Type: application/json
 
 {
-    "name": "base",
-    "observations": "a",
+    "name": "package",
+    "observations": "",
     "exams":  [
         { "exam_id": 19, "comment": "oi", "laterality": "OD" }
     ]

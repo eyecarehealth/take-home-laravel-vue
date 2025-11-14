@@ -46,8 +46,8 @@ const { mutateAsync } = useMutation<
     const json = (await response.json()) as CreatePackageResponse;
 
     return {
-      id: json.data.exam.id,
-      name: json.data.exam.name,
+      id: json.data.package.id,
+      name: json.data.package.name,
     };
   },
 });

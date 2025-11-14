@@ -14,7 +14,7 @@ final class PackageResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'exams' => ExamResource::collection($this->resource->exams),
+            'exams' => ExamWithPivotResource::collection($this->resource->exams),
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,
         ];

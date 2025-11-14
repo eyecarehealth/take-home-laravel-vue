@@ -4,7 +4,7 @@ export enum Laterality {
   AO = "AO",
 }
 
-export const LateralityLabels: Record<Laterality, string> = {
+export const lateralityLabels: Record<Laterality, string> = {
   [Laterality.OD]: "Olho Direito",
   [Laterality.OE]: "Olho Esquerdo",
   [Laterality.AO]: "Ambos",

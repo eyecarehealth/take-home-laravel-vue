@@ -19,7 +19,7 @@ const onInput = (val: string) => {
 </script>
 
 <template>
-  <div>
+  <div :class="$props.class">
     <FormLabel :for="name" :has-error="!!errors">{{ label }}</FormLabel>
     <FormSelect
       :value="value"

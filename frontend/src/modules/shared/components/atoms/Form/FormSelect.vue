@@ -27,7 +27,7 @@ const onInput = (e: any) => {
     ]"
     @input="onInput"
   >
-    <option disabled value="">Selecione...</option>
+    <option disabled value="" selected>Selecione...</option>
     <option v-for="(option, key) in options" :value="key">
       {{ option }}
     </option>

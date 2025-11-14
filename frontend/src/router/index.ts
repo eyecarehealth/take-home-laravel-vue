@@ -1,25 +1,26 @@
 import VueRouter from "vue-router";
-import ExamsPage from "../modules/exams/views/ExamsView.vue";
-import PackagesPage from "../modules/packages/views/PackagesView.vue";
+import RequestView from "../modules/request/views/RequestView.vue";
+import ExamsView from "../modules/exams/views/ExamsView.vue";
+import PackagesView from "../modules/packages/views/PackagesView.vue";
 
 const router = new VueRouter({
   mode: "history",
   base: import.meta.env.BASE_URL,
   routes: [
-    // {
-    //   path: "/",
-    //   name: "home",
-    //   component: IndexPage,
-    // },
+    {
+      path: "/",
+      name: "request",
+      component: RequestView,
+    },
     {
       path: "/exams",
       name: "exams",
-      component: ExamsPage,
+      component: ExamsView,
     },
     {
       path: "/packages",
       name: "packages",
-      component: PackagesPage,
+      component: PackagesView,
     },
     // {
     //   path: "/about",

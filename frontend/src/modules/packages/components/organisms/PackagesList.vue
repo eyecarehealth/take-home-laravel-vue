@@ -47,7 +47,7 @@ const { data: packages, isLoading } = useQuery<Package[]>({
         createdAt: new Date(Date.parse(createdAt)),
         updatedAt: new Date(Date.parse(updatedAt)),
       })
-    );
+    ) as any;
   },
 });
 

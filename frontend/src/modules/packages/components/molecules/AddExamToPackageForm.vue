@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import FormControl from "@/modules/shared/components/molecules/Form/FormControl.vue";
 import FormControlSelect from "@/modules/shared/components/molecules/Form/FormControlSelect.vue";
-import { LateralityLabels } from "@/domain/enum/laterality.enum";
+import { lateralityLabels } from "@/domain/enum/laterality.enum";
 import { useQuery } from "@tanstack/vue-query";
 import { ListExamsResponse } from "@/domain/responses/exam.responses";
 import DefaultButton from "@/modules/shared/components/atoms/Button/DefaultButton.vue";
@@ -65,7 +65,7 @@ const addExam = async (data: z.Infer<typeof AddExamToPackageSchema>) => {
         v-model="values.laterality"
         name="laterality"
         :errors="errors.laterality?.join(', ')"
-        :options="LateralityLabels"
+        :options="lateralityLabels"
       />
     </div>
     <div class="mb-2">
