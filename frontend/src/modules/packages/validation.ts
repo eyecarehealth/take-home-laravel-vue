@@ -7,9 +7,9 @@ export const CreatePackageSchema = z.object({
   exams: z
     .array(
       z.object({
-        id: z.number(),
+        exam_id: z.number(),
         name: z.string(),
-        laterality: z.string(),
+        laterality: z.string().optional(),
         comment: z.string(),
       })
     )

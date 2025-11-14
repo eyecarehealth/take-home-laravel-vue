@@ -1,17 +1,31 @@
 import { JSendResponse } from "@/infrastructure/http/jsend";
 
 export type ListPackagesResponse = JSendResponse<{
-  exams: Array<{
+  packages: Array<{
     id: number;
     name: string;
-    observations: string;
+    exams: Array<{
+      id: number;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    }>;
+    createdAt: string;
+    updatedAt: string;
   }>;
 }>;
 
 export type CreatePackageResponse = JSendResponse<{
-  exam: {
+  package: {
     id: number;
     name: string;
-    observations: string;
+    exams: Array<{
+      id: number;
+      name: string;
+      createdAt: string;
+      updatedAt: string;
+    }>;
+    createdAt: string;
+    updatedAt: string;
   };
 }>;

@@ -15,6 +15,11 @@ final readonly class PackageRepository implements Repository
         return $this->builder()->get();
     }
 
+    public function find(int $id): ?Package
+    {
+        return $this->builder()->findOrFail($id);
+    }
+
     public function create(array $data): Package
     {
         return $this->builder()->create($data);

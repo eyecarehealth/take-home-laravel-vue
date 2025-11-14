@@ -48,8 +48,6 @@ const { mutateAsync } = useMutation<
     return {
       id: json.data.exam.id,
       name: json.data.exam.name,
-      // createdAt: new Date(Date.parse(json.data.exam.createdAt)),
-      // updatedAt: new Date(Date.parse(json.data.exam.updatedAt)),
     };
   },
 });
@@ -57,20 +55,19 @@ const { mutateAsync } = useMutation<
 const queryClient = useQueryClient();
 
 const onSubmit = async (data: z.Infer<typeof CreatePackageSchema>) => {
-  console.log({ data });
-  // try {
-  //   await mutateAsync(data);
-  //   await queryClient.invalidateQueries({
-  //     queryKey: ["list-packages"],
-  //   });
-  //
-  //   set(values, "name", "");
-  //   store.hideModal();
-  //
-  //   Vue.$toast.success("Pacote de exames cadastrado com sucesso!", {
-  //     position: POSITION.BOTTOM_RIGHT,
-  //   });
-  // } catch (error) {}
+  try {
+    await mutateAsync(data);
+    await queryClient.invalidateQueries({
+      queryKey: ["list-packages"],
+    });
+
+    set(values, "name", "");
+    store.hideModal();
+
+    Vue.$toast.success("Pacote de exames cadastrado com sucesso!", {
+      position: POSITION.BOTTOM_RIGHT,
+    });
+  } catch (error) {}
 };
 
 const onAdd = (
@@ -79,7 +76,7 @@ const onAdd = (
   values.exams.push({
     name: data.name,
     comment: data.comment,
-    id: parseInt(data.exam),
+    exam_id: parseInt(data.exam),
     laterality: data.laterality,
   });
 };

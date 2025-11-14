@@ -17,7 +17,7 @@ final readonly class PackageController
     {
         $items = $repository->all();
 
-        return jsend(['exams' => PackageResource::collection($items)]);
+        return jsend(['packages' => PackageResource::collection($items)]);
     }
 
     public function store(
@@ -28,7 +28,7 @@ final readonly class PackageController
         $item = $action->handle($repository, $request->validated());
 
         return jsend(
-            ['exam' => new PackageResource($item)],
+            ['package' => new PackageResource($item)],
             'success',
             201
         );

@@ -6,7 +6,9 @@ Content-Type: application/json
 POST http://localhost:8000/api/exams
 Content-Type: application/json
 
-{"name": "base"}
+{
+    "name": "base"
+}
 
 ### Remover exame
 DELETE http://localhost:8000/api/exams/15
@@ -14,4 +16,20 @@ Content-Type: application/json
 
 ### Listar pacotes de exames
 GET http://localhost:8000/api/packages
+Content-Type: application/json
+
+### Criar novo pacote de exames
+POST http://localhost:8000/api/packages
+Content-Type: application/json
+
+{
+    "name": "base",
+    "observations": "a",
+    "exams":  [
+        { "exam_id": 19, "comment": "oi", "laterality": "OD" }
+    ]
+}
+
+### Remover exame
+DELETE http://localhost:8000/api/packages/8
 Content-Type: application/json

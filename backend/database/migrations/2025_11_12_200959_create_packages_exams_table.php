@@ -16,7 +16,7 @@ return new class extends Migration
                 ->constrained('packages');
             $table->foreignId('exam_id')
                 ->constrained('exams');
-            $table->enum('type', ['OD', 'OE', 'OA'])
+            $table->enum('laterality', ['OD', 'OE', 'OA'])
                 ->comment('Lateralidade do exame: OD - Olho direito, OE - Olho esquerdo, AO - Ambos os olhos')
                 ->nullable();
             $table->string('comment')
