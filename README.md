@@ -9,7 +9,7 @@
     ```
 * Crie uma nova branch com o seu nome ex:
     ```bash
-    git checkout -b seunome
+    git checkout -b eduardo-moraes
     ```
 * Em sua branch adicione o projeto frontend em <a href="https://v2.vuejs.org/">VueJS 2</a> e o backend em <a href="https://laravel.com/docs/12.x">Laravel</a>
 * Após a conclusão, crie um PR e na PR coloque todos os detalhamentos que achar necessário para explicar seu racional e caminhos escolhidos na solução do problema.
