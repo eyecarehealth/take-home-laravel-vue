@@ -119,14 +119,10 @@ export default {
             try {
                 const response = await RequestServiceApi.generateFile(payload);
 
-                if (!response.ok) throw new Error("Falha ao gerar PDF");
+                const file = new Blob([response.data], { type: "application/pdf" });
+                const url = URL.createObjectURL(file);
 
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = "solicitacao.pdf";
-                link.click();
+                window.open(url, "_blank");
 
                 alert("PDF gerado com sucesso!");
 
