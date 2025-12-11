@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    volumes:
+      - ./:/var/www
+    ports:
+      - "8000:8000"
+    networks:
+      - laravel-net
+    command: bash -c "php artisan serve --host=0.0.0.0 --port=8000"
+
+networks:
+  laravel-net:
