@@ -5,9 +5,13 @@ RUN apt-get update && apt-get install -y \
     unzip \
     libzip-dev \
     zip \
-    curl
+    curl \
+    sqlite3 \
+    libsqlite3-dev
 
-RUN docker-php-ext-install pdo_mysql
+RUN docker-php-ext-install \
+    pdo_mysql \
+    pdo_sqlite
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

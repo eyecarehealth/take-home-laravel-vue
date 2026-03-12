@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Package;
 
 use App\Models\Package;
 

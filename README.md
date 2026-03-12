@@ -36,15 +36,26 @@ chmod -R 775 storage bootstrap/cache
 
 - Frontend: http://localhost:8080
 - API: http://localhost:8080
+
+## Testes
+
+rodar os testes: 
+
+php artisan test 
+
+ou dentro do container
+
+docker exec -it laravel_app php artisan test
 ```
 
-O projeto foi desenvolvido utilizando Laravel 12 e vue 2 justamente para apresentar conhecimento dos framework e da minha solução.
-Modelo de arquitetura escolhida foi Service layer para trabalhar nesse projeto, e apresentar a parte de arquitetura e facilitar os testes, sem extender muito crud da solução, conforme outras arquitetura. Sem, sem desestruturar os arquivos do laravel overenginerring, coisa simples. 
+O projeto foi desenvolvido utilizando Laravel 12 e Vue 2, justamente para apresentar conhecimento dos frameworks e da minha solução.
 
-Eu pensei em uma solução reduzida do sistema atual para o teste, e não um sistema completo, então optei por uma solução mais simples, sem muitos arquivos, e com uma arquitetura mais simples, para facilitar a leitura e entendimento do código.
+O modelo de arquitetura escolhido foi Service Layer para trabalhar neste projeto, com o objetivo de apresentar a parte de arquitetura e facilitar os testes, sem estender muito o CRUD da solução, conforme ocorre em outras arquiteturas, e sem desestruturar os arquivos do Laravel com overengineering, mantendo algo simples.
 
-Controller -> Serice (que é a regra de negocio) -> Repository (que é a camada de acesso a dados) -> model (relacionamentos e consultas)
+Pensei em uma solução reduzida do sistema atual para o teste, e não em um sistema completo. Portanto, optei por uma solução mais simples, com menos arquivos e com uma arquitetura mais enxuta, para facilitar a leitura e o entendimento do código.
 
-nota: Os grupos foram implementados como ENUM pois o domínio define
-valores fixos. Em um cenário de maior escalabilidade poderia
-ser modelado como entidade própria.
+Controller  -> Service (que contém a regra de negócio) -> Repository (camada de acesso a dados) → Model (relacionamentos e consultas)
+
+Nota: Os grupos foram implementados como ENUM, pois o domínio define valores fixos. Em um cenário de maior escalabilidade, poderiam ser modelados como uma entidade própria.
+
+```

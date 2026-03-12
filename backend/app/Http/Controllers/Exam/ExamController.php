@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Exam;
 
+use App\Http\Controllers\Controller;
 use App\Models\Exam;
 use Illuminate\Http\Request;
-use App\Services\ExamService;
+use App\Services\Exam\ExamService;
 use App\Http\Requests\Exam\StoreExamRequest as StoreExam;
 use App\Http\Requests\Exam\UpdateExamRequest as UpdateExam;
 
@@ -16,6 +17,11 @@ class ExamController extends Controller
             'pag' => 'integer|min:1',
         ]);
         return response()->json($examService->all($validated['pag'] ?? 10));
+    }
+
+    public function show(Exam $exam)
+    {
+        return response()->json($exam);
     }
 
     public function store(StoreExam $request, ExamService $examService)

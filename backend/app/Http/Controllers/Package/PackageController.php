@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Package;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\ExamPackage\StorePackageRequest;
 use App\Models\Package;
-use App\Services\PackageService;
+use App\Services\Package\PackageService;
 
 
 class PackageController extends Controller
@@ -26,5 +27,12 @@ class PackageController extends Controller
         $packageService->delete($package);
 
         return response()->json(['Pacote deletado.'], 204);
+    }
+
+    public function index()
+    {
+        $packages = Package::with('exams')->get();
+
+        return response()->json(['data' => $packages], 200);
     }
 }

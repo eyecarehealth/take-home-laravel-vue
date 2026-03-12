@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Exam;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\ExamOrders\StoreExamOrderRequest;
-use App\Services\ExamOrderService;
+use App\Services\Exam\ExamOrderService;
 use Illuminate\Http\Request;
 
 class ExamOrderController extends Controller
@@ -20,5 +21,13 @@ class ExamOrderController extends Controller
         return response()->json(
             $examOrderService->show($id)
         );
+    }
+
+    public function index(Request $request, ExamOrderService $examOrderService)
+    {
+        $validated = $request->validate([
+            'pag' => 'integer|min:1',
+        ]);
+        return response()->json($examOrderService->all($validated['pag'] ?? 10));
     }
 }
