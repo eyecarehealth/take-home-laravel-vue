@@ -2,29 +2,24 @@
 
 namespace Database\Factories;
 
+use App\Models\Exam;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Exam>
- */
 class ExamFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Exam::class;
+
     public function definition(): array
     {
         return [
-            'name' => $this->faker->word(),
-            'laterality' => $this->faker->randomElement([
+            'name' => fake()->word(),
+            'laterality' => fake()->randomElement([
                 'OD',
                 'OE',
                 'AO'
             ]),
-            'comment' => $this->faker->sentence(),
-            'group' => $this->faker->randomElement([
+            'comment' => fake()->sentence(),
+            'group' => fake()->randomElement([
                 'Individual',
                 'Grupo 1',
                 'Grupo 2',

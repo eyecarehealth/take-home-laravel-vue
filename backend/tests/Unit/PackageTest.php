@@ -4,11 +4,11 @@ namespace Tests\Unit;
 
 use App\Models\Exam;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class PackageTest extends TestCase
 {
-    // use RefreshDatabase;
+    use RefreshDatabase;
 
     public function test_example(): void
     {

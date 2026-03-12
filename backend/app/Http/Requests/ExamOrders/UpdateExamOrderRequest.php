@@ -27,8 +27,7 @@ class UpdateExamOrderRequest extends FormRequest
             'doctor_name' => 'required|string|max:255',
             'observations' => 'nullable|string',
             'exams.*' => 'exists:exams,id',
-            'laterality' => 'nullable|in:OD,OE,AO',
-            'group' => 'required|in:Individual,Grupo 1,Grupo 2,Grupo 3,Grupo 4,Grupo 5',
+        
         ];
     }
 
