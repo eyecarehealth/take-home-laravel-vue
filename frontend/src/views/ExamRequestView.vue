@@ -40,7 +40,7 @@
         />
 
         <Button
-          label="Adicionar exame"
+          label="Adicionar exame avulso"
           icon="pi pi-plus"
           @click="addSelectedExam"
         />

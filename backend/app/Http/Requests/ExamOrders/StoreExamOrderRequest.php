@@ -23,6 +23,7 @@ class StoreExamOrderRequest extends FormRequest
     {
         return [
             'patient_name' => 'required|string|max:255',
+            'doctor_name' => 'required|string|max:255',
             'observations' => 'nullable|string',
             'exams.*' => 'exists:exams,id',
         ];

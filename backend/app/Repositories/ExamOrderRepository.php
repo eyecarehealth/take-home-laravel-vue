@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Models\Exam;
 use App\Models\ExamOrder;
 
 class ExamOrderRepository
@@ -18,7 +19,23 @@ class ExamOrderRepository
 
     public function syncExams(ExamOrder $examOrder, array $exams)
     {
-        $examOrder->exams()->sync($exams);
+        $examModels = Exam::query()->whereIn('id', $exams)->get()->keyBy('id');
+
+        $payload = collect($exams)->mapWithKeys(function (int $examId) use ($examModels) {
+            $exam = $examModels->get($examId);
+
+            return [
+                $examId => [
+                    'laterality' => $exam?->laterality,
+                    'group' => $exam?->group,
+                    'comment' => $exam?->comment,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ],
+            ];
+        })->all();
+
+        $examOrder->exams()->sync($payload);
     }
 
     public function findWithExams(ExamOrder $examOrder)
