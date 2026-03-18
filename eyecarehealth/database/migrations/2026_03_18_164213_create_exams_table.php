@@ -15,6 +15,10 @@ class CreateExamsTable extends Migration
     {
         Schema::create('exams', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->enum('laterality', ['OD', 'OS', 'OU'])->nullable();
+            $table->text('comment');
+            $table->enum('group', ['Individual', 'Grupo 1', 'Grupo 2', 'Grupo 3', 'Grupo 4', 'Grupo 5']);
             $table->timestamps();
         });
     }

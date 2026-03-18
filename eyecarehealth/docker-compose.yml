@@ -18,14 +18,28 @@ services:
         container_name: eyecarehealth-db
         restart: unless-stopped
         environment:
-            MYSQL_DATABASE: \${DB_DATABASE}
-            MYSQL_ROOT_PASSWORD: \${DB_PASSWORD}
-            MYSQL_PASSWORD: \${DB_PASSWORD}
-            MYSQL_USER: \${DB_USERNAME}
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+            MYSQL_USER: ${DB_USERNAME}
         ports:
             - "33061:3306"
         volumes:
             - ./docker-compose/mysql:/docker-entrypoint-initdb.d
+        networks:
+            - eyecarehealth
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin
+        container_name: eyecarehealth-phpmyadmin
+        links:
+            - db
+        environment:
+            PMA_HOST: db
+            PMA_PORT: 3306
+            PMA_ARBITRARY: 1
+        restart: always
+        ports:
+            - "8081:80"
         networks:
             - eyecarehealth
 
