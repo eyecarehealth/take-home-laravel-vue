@@ -5,7 +5,7 @@
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom-0">
                     <h5 class="mb-0 fw-bold">Solicitação de Exames</h5>
                     <div class="d-flex gap-3 text-secondary">
-                        <i class="bi bi-file-text fs-5 cursor-pointer" title="Rascunho"></i>
+                        <i class="bi bi-file-text fs-5 cursor-pointer" title="PDF" @click="printPdf"></i>
                         <i class="bi bi-trash fs-5 cursor-pointer text-danger" title="Limpar tudo" @click="clearAll"></i>
                     </div>
                 </div>
@@ -157,6 +157,7 @@ import ExamAutocomplete from '../components/exams/ExamAutocomplete.vue';
 import ExamPackageModal from '../components/exams/ExamPackageModal.vue';
 import ConfirmationModal from '../components/ui/ConfirmationModal.vue';
 import ToastNotification from '../components/ui/ToastNotification.vue';
+import { generateExamPdf } from '../utils/generateExamPdf';
 
 export default {
     name: "ExamRequestPage",
@@ -298,6 +299,13 @@ export default {
             setTimeout(() => {
                 this.showToast = false;
             }, 3000);
+        },
+        printPdf() {
+            if (this.selectedPackages.length === 0 && this.selectedExams.length === 0) {
+                this.showToastMessage('Nenhum exame para imprimir', 'error');
+                return;
+            }
+            generateExamPdf(this.selectedPackages, this.selectedExams);
         }
     }
 }
