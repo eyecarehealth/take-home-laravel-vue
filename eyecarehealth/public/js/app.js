@@ -7807,169 +7807,89 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var jspdf__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! jspdf */ "./node_modules/jspdf/dist/jspdf.es.min.js");
 /* harmony import */ var jspdf_autotable__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! jspdf-autotable */ "./node_modules/jspdf-autotable/dist/jspdf.plugin.autotable.mjs");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 
 
-var doctor = 'Dr. Maria Silva';
-var patient = 'João da Silva';
+var doctor = 'Dr. Eyecarehealth';
+var patient = 'Pedro Lima';
 var cpf = '50111843820';
+var latMap = {
+  AO: 'A.O',
+  OD: 'O.D',
+  OE: 'O.E'
+};
 function generateExamPdf(packages, avulsos) {
-  var allGroups = new Set();
-  packages.forEach(function (pkg) {
-    return pkg.exams.forEach(function (e) {
-      return allGroups.add(e.group || 'Individual');
-    });
-  });
-  avulsos.forEach(function (e) {
-    return allGroups.add(e.group || 'Individual');
-  });
-  if (allGroups.size <= 1) {
-    generateSinglePdf(packages, avulsos);
-  } else {
-    generateMultiPdf(packages, avulsos, allGroups);
-  }
+  var total = packages.length + (avulsos.length > 0 ? 1 : 0);
+  total <= 1 ? onePage(packages, avulsos) : multiPage(packages, avulsos);
 }
-function generateSinglePdf(packages, avulsos) {
+function buildBlocks(packages, avulsos) {
+  var blocks = packages.map(function (pkg) {
+    return {
+      name: pkg.name,
+      observations: pkg.observations || '',
+      exams: pkg.exams
+    };
+  });
+  if (avulsos.length > 0) {
+    blocks.push({
+      name: 'Exames Avulsos',
+      observations: '',
+      exams: avulsos
+    });
+  }
+  return blocks;
+}
+function onePage(packages, avulsos) {
   var doc = new jspdf__WEBPACK_IMPORTED_MODULE_0__.jsPDF({
     unit: 'mm',
     format: 'a4'
   });
-  var y = renderHeader(doc, 20);
-  var byGroup = {};
-  packages.forEach(function (pkg) {
-    pkg.exams.forEach(function (exam) {
-      var g = exam.group || 'Individual';
-      if (!byGroup[g]) byGroup[g] = [];
-      byGroup[g].push(_objectSpread(_objectSpread({}, exam), {}, {
-        fromPkg: pkg.name,
-        fromPkgObs: pkg.observations
-      }));
-    });
-  });
-  avulsos.forEach(function (exam) {
-    var g = exam.group || 'Individual';
-    if (!byGroup[g]) byGroup[g] = [];
-    byGroup[g].push(_objectSpread(_objectSpread({}, exam), {}, {
-      fromPkg: null,
-      fromPkgObs: null
-    }));
-  });
-  var entries = Object.entries(byGroup);
-  entries.forEach(function (_ref, idx) {
-    var _ref2 = _slicedToArray(_ref, 2),
-      exams = _ref2[1];
+  var y = header(doc, 20);
+  buildBlocks(packages, avulsos).forEach(function (block, idx) {
     if (idx > 0) {
       doc.setDrawColor(200, 200, 200);
       doc.line(14, y + 4, 196, y + 4);
       y += 10;
     }
-    var pkgNames = _toConsumableArray(new Set(exams.filter(function (e) {
-      return e.fromPkg;
-    }).map(function (e) {
-      return e.fromPkg;
-    })));
-    if (pkgNames.length > 0) {
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.text(pkgNames.join(' / '), 14, y);
-      y += 6;
-    }
-    y = renderTable(doc, exams, y) + 4;
-    var observations = _toConsumableArray(new Set(exams.filter(function (e) {
-      return e.fromPkgObs;
-    }).map(function (e) {
-      return e.fromPkgObs;
-    })));
-    observations.forEach(function (obs) {
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text(block.name, 14, y);
+    y += 6;
+    y = table(doc, block.exams, y) + 4;
+    if (block.observations) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
-      var lines = doc.splitTextToSize("Observa\xE7\xE3o: ".concat(obs), 180);
+      var lines = doc.splitTextToSize("Observa\xE7\xE3o: ".concat(block.observations), 180);
       doc.text(lines, 14, y);
       y += lines.length * 4 + 2;
-    });
+    }
   });
-  renderFooter(doc);
+  footer(doc);
   doc.save('solicitacao-exames.pdf');
 }
-function generateMultiPdf(packages, avulsos, allGroups) {
+function multiPage(packages, avulsos) {
   var doc = new jspdf__WEBPACK_IMPORTED_MODULE_0__.jsPDF({
     unit: 'mm',
     format: 'a4'
   });
-  var blocks = packages.map(function (pkg) {
-    var byGroup = {};
-    pkg.exams.forEach(function (exam) {
-      var g = exam.group || 'Individual';
-      if (!byGroup[g]) byGroup[g] = [];
-      byGroup[g].push(exam);
-    });
-    return {
-      name: pkg.name,
-      observations: pkg.observations || '',
-      byGroup: byGroup
-    };
-  });
-  if (avulsos.length > 0) {
-    var byGroup = {};
-    avulsos.forEach(function (exam) {
-      var g = exam.group || 'Individual';
-      if (!byGroup[g]) byGroup[g] = [];
-      byGroup[g].push(exam);
-    });
-    blocks.push({
-      name: 'Exames Avulsos',
-      observations: '',
-      byGroup: byGroup
-    });
-  }
-  var firstPage = true;
-  allGroups.forEach(function (group) {
-    var blocksInGroup = blocks.filter(function (b) {
-      return b.byGroup[group];
-    });
-    if (!blocksInGroup.length) return;
-    if (!firstPage) doc.addPage();
-    firstPage = false;
-    var y = renderHeader(doc, 20);
-    blocksInGroup.forEach(function (block, idx) {
-      if (idx > 0) {
-        doc.setDrawColor(200, 200, 200);
-        doc.line(14, y + 4, 196, y + 4);
-        y += 10;
-      }
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.text(block.name, 14, y);
-      y += 6;
-      y = renderTable(doc, block.byGroup[group], y) + 4;
-      if (block.observations) {
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        var lines = doc.splitTextToSize("Observa\xE7\xE3o: ".concat(block.observations), 180);
-        doc.text(lines, 14, y);
-        y += lines.length * 4 + 2;
-      }
-    });
-    renderFooter(doc);
+  buildBlocks(packages, avulsos).forEach(function (block, idx) {
+    if (idx > 0) doc.addPage();
+    var y = header(doc, 20);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.text(block.name, 14, y);
+    y += 6;
+    y = table(doc, block.exams, y) + 4;
+    if (block.observations) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      var lines = doc.splitTextToSize("Observa\xE7\xE3o: ".concat(block.observations), 180);
+      doc.text(lines, 14, y);
+    }
+    footer(doc);
   });
   doc.save('solicitacao-exames.pdf');
 }
-function renderHeader(doc, y) {
+function header(doc, y) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.text('Solicitação de Exames', 105, y, {
@@ -7982,8 +7902,8 @@ function renderHeader(doc, y) {
   doc.text("CPF: ".concat(cpf), 14, y + 22);
   return y + 30;
 }
-function renderFooter(doc) {
-  var pageH = doc.internal.pageSize.height;
+function footer(doc) {
+  var h = doc.internal.pageSize.height;
   var date = new Date().toLocaleDateString('pt-BR', {
     day: 'numeric',
     month: 'long',
@@ -7991,20 +7911,15 @@ function renderFooter(doc) {
   });
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.text("S\xE3o Paulo, ".concat(date), 105, pageH - 30, {
+  doc.text("S\xE3o Paulo, ".concat(date), 105, h - 30, {
     align: 'center'
   });
-  doc.line(65, pageH - 20, 145, pageH - 20);
-  doc.text(doctor, 105, pageH - 14, {
+  doc.line(65, h - 20, 145, h - 20);
+  doc.text(doctor, 105, h - 14, {
     align: 'center'
   });
 }
-function renderTable(doc, exams, startY) {
-  var latMap = {
-    AO: 'A.O',
-    OD: 'O.D',
-    OE: 'O.E'
-  };
+function table(doc, exams, startY) {
   (0,jspdf_autotable__WEBPACK_IMPORTED_MODULE_1__["default"])(doc, {
     startY: startY,
     head: [['Exame', 'Lat.']],
