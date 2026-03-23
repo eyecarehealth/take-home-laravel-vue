@@ -1,31 +1,95 @@
 # Teste prático de PHP/Vue para novos colaboradores
 
+## Como rodar o projeto de backend
+
+Certifique-se de ter o Docker e o Docker Compose instalados.
+
+Navegue até a pasta raiz do backend:
+
+```Bash
+cd take-home-laravel-vue/take-home-backend
+```
+
+Crie o arquivo de variáveis de ambiente:
+
+```Bash
+cp .env.example .env
+```
+
+Suba os containers do Docker:
+
+```Bash
+docker-compose up -d --build
+```
+
+Instale as dependências do PHP (usando um container temporário do Composer para garantir compatibilidade):
+
+
+# Para Linux/Mac (Bash/Zsh):
+
+```Bash
+docker run --rm -v $(pwd):/app -w /app composer install
+```
+# Para Windows (PowerShell):
+
+```Bash
+docker run --rm -v "/$(pwd)"://app -w //app composer install
+```
+Gere a chave da aplicação, rode as migrations e os seeders:
+
+```Bash
+docker exec -it laravel-app php artisan key:generate
+docker exec -it laravel-app php artisan migrate:fresh
+docker exec -it laravel-app php artisan db:seed
+```
+
+A API estará rodando e pronta para receber requisições em: http://localhost:8080
+
+## Como rodar o projeto de frontend
+
+## Navegue até o projeto:
+
+```Bash
+cd take-home-laravel-vue/take-home-frontend
+```
+
+## Instale as dependências:
+
+```Bash
+npm install
+```
+
+## Rode o projeto:
+
+```Bash
+npm run serve
+```
 
 ## Por onde começar
 
-* Faça um clone deste projeto;
-    ```bash
-    git clone https://github.com/eyecarehealth/take-home-laravel-vue
-    ```
-* Crie uma nova branch com o seu nome ex:
-    ```bash
-    git checkout -b seunome
-    ```
-* Em sua branch adicione o projeto frontend em <a href="https://v2.vuejs.org/">VueJS 2</a> e o backend em <a href="https://laravel.com/docs/12.x">Laravel</a>
-* Após a conclusão, crie um PR e na PR coloque todos os detalhamentos que achar necessário para explicar seu racional e caminhos escolhidos na solução do problema.
+- Faça um clone deste projeto;
+  ```bash
+  git clone https://github.com/eyecarehealth/take-home-laravel-vue
+  ```
+- Crie uma nova branch com o seu nome ex:
+  ```bash
+  git checkout -b seunome
+  ```
+- Em sua branch adicione o projeto frontend em <a href="https://v2.vuejs.org/">VueJS 2</a> e o backend em <a href="https://laravel.com/docs/12.x">Laravel</a>
+- Após a conclusão, crie um PR e na PR coloque todos os detalhamentos que achar necessário para explicar seu racional e caminhos escolhidos na solução do problema.
 
 <br/><br/>
 
-
 ## Objetivo
-O objetivo deste teste é avaliar suas habilidades em:
-* PHP, Laravel, APIs;
-* Design patterns;
-* Padrões de projeto;
-* MySQL e modelagem de dados;
-* Conteinerização Docker;
-* Testes unitários.
 
+O objetivo deste teste é avaliar suas habilidades em:
+
+- PHP, Laravel, APIs;
+- Design patterns;
+- Padrões de projeto;
+- MySQL e modelagem de dados;
+- Conteinerização Docker;
+- Testes unitários.
 
 ## Problema
 
@@ -36,6 +100,7 @@ A solicitação de exames é uma feature presente na consulta médica e têm com
 Em nosso sistema de teste vamos trabalhar com alguns objetos necessários para o seu funcionamento:
 
 ### Exame
+
 Um exame é um pedito de exame a ser realizado por nosso paciente. Ele possui as seguintes propriedades:
 
 <table>
@@ -74,6 +139,7 @@ Um exame é um pedito de exame a ser realizado por nosso paciente. Ele possui as
 <br/><br/>
 
 ### Pacote
+
 Um pacote se trata de um agrupamento de exames previamente cadastrados. Ele possui as seguintes propriedades:
 
 <table>
@@ -105,16 +171,16 @@ Um pacote se trata de um agrupamento de exames previamente cadastrados. Ele poss
 
 <br/><br/>
 
-
 A seleção avulsa de exames gera um pacote chamado "Exames avulsos"
 <br/>
+
 <p align="center" id="top">
     <img alt="Readme" title="Readme GIF" src="./assets/selecionar_exames.png" />
 </p>
 
-
 Nossa tela base tera a seguinte aparência, e neste exemplo já temos alguns exames selecionados de forma avulsa
 <br/>
+
 <p align="center" id="top">
     <img alt="Readme" title="Readme GIF" src="./assets/componente_solicitacao_exames.png" />
 </p>
@@ -125,6 +191,7 @@ Nossa tela base tera a seguinte aparência, e neste exemplo já temos alguns exa
 
 Modal que seja capaz de listar o pacotes já criados, este modal será aberto ao clicar em "Pacote de exames"
 <br/>
+
 <p align="center" id="top">
     <img alt="Readme" title="Readme GIF" src="./assets/modal_pacotes.png" />
 </p>
@@ -149,7 +216,6 @@ Após a inserção de exames avulsos ou pacotes, teremos o seguindo resultado
 </p>
 <br/><br/>
 
-
 ### Impressão dos documentos
 
 Caso os exames estejam todos inseridos no mesmo grupo será gerado apenas um PDF com uma divisão por grupos como no exemplo abaixo:
@@ -171,18 +237,16 @@ Já no caso de conter múltiplos grupos o PDF deve respeitar essa divisão mante
 </p>
 <br/><br/>
 
-
 ## Informações importantes
-Não preocupe em criar os dados de paciente e médico, você mockar esses dados para o teste
 
+Não preocupe em criar os dados de paciente e médico, você mockar esses dados para o teste
 
 ## Requisitos
 
-* Ser possível cadastrar exames
-* Ser possível cadastrar pacotes
-* Ser possível adicionar exames e pacotes a uma lista
-* Ser possível imprimir PDF de acordo com a lógica sugerida
-* Arquivos de migração construindo as tabelas necessárias
-* Design pattern aplicados à lógica
-* Rotas de API para as ações do sistema
-
+- Ser possível cadastrar exames
+- Ser possível cadastrar pacotes
+- Ser possível adicionar exames e pacotes a uma lista
+- Ser possível imprimir PDF de acordo com a lógica sugerida
+- Arquivos de migração construindo as tabelas necessárias
+- Design pattern aplicados à lógica
+- Rotas de API para as ações do sistema
