@@ -3,7 +3,7 @@
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" style="max-width: 900px;">
             <div class="modal-content border-0 shadow">
                 <div class="modal-header border-bottom-0 pb-0">
-                    <h5 class="modal-title fw-bold text-primary">Pacote de exames</h5>
+                    <h5 class="modal-title fw-bold">Pacote de exames</h5>
                     <button type="button" class="btn-close" @click="$emit('close')"></button>
                 </div>
                 
@@ -108,6 +108,14 @@
             @cancel="closeConfirmation"
             @confirm="confirmAction"
         />
+
+        <package-form-modal
+            v-if="showPackageForm"
+            :package="editingPackage"
+            :zIndex="1070"
+            @close="closePackageForm"
+            @saved="onPackageSaved"
+        />
     </div>
 </template>
 
@@ -115,11 +123,13 @@
 import axios from 'axios';
 import _ from 'lodash';
 import ConfirmationModal from '../ui/ConfirmationModal.vue';
+import PackageFormModal from './PackageFormModal.vue';
 
 export default {
     name: 'ExamPackageModal',
     components: {
-        ConfirmationModal
+        ConfirmationModal,
+        PackageFormModal
     },
     data() {
         return {
@@ -133,7 +143,9 @@ export default {
             showConfirmation: false,
             confirmationTitle: '',
             confirmationMessage: '',
-            confirmationCallback: null
+            confirmationCallback: null,
+            showPackageForm: false,
+            editingPackage: null
         }
     },
     computed: {
@@ -195,10 +207,19 @@ export default {
             }
         },
         createPackage() {
-            //
+            this.editingPackage = null;
+            this.showPackageForm = true;
         },
         editPackage(pkg) {
-            //
+            this.editingPackage = pkg;
+            this.showPackageForm = true;
+        },
+        closePackageForm() {
+            this.showPackageForm = false;
+            this.editingPackage = null;
+        },
+        onPackageSaved() {
+            this.fetchPackages(this.currentPage);
         },
         deletePackage(pkg) {
             this.showConfirmationDialog('Excluir Pacote', `Excluir pacote ${pkg.name}?`, () => {

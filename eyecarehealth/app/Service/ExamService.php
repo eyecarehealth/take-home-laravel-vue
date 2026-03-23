@@ -40,6 +40,11 @@ class ExamService
         return $this->repository->find($id);
     }
 
+    public function getPaginatedExams(int $perPage, ?string $query = null)
+    {
+        return $this->repository->paginate($perPage, $query);
+    }
+
     public function getExamGroups(): array
     {
         return $this->repository->getGroups();

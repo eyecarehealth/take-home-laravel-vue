@@ -17,5 +17,7 @@ interface ExamRepositoryInterface
 
     public function delete(int $id): bool;
 
+    public function paginate(int $perPage, ?string $query = null);
+
     public function getGroups(): array;
 }

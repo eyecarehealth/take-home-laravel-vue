@@ -15,10 +15,15 @@ class ExamController extends Controller
         $this->service = $service;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $exams = $this->service->getAllExams();
-        return response()->json($exams);
+        if ($request->has('page')) {
+            return response()->json($this->service->getPaginatedExams(
+                $request->input('limit', 10),
+                $request->input('search')
+            ));
+        }
+        return response()->json($this->service->getAllExams());
     }
     
     public function getGroups()
@@ -51,11 +56,26 @@ class ExamController extends Controller
         return response()->json(['message' => 'Exame atualizado com sucesso']);
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
+        $exam = $this->service->findExam($id);
+        if (!$exam) {
+            return response()->json(['message' => 'Exame não encontrado'], 404);
+        }
+
+        $packages = $exam->packages;
+        if ($packages->count() > 0 && !$request->boolean('force')) {
+            return response()->json([
+                'message' => 'Exame vinculado a pacotes',
+                'packages' => $packages->pluck('name')
+            ], 409);
+        }
+
+        $exam->packages()->detach();
+
         $deleted = $this->service->deleteExam($id);
         if (!$deleted) {
-            return response()->json(['message' => 'Erro ao deletar ou exame não encontrado'],  400);
+            return response()->json(['message' => 'Erro ao deletar exame'], 400);
         }
         return response()->json(['message' => 'Exame deletado com sucesso']);
     }

@@ -24,7 +24,9 @@ class PackageController extends Controller
 
     public function store(StorePackageRequest $request)
     {
-        return response()->json($this->service->createPackage($request->validated()), 201);
+        $package = $this->service->createPackage($request->validated());
+        $package->load('exams');
+        return response()->json($package, 201);
     }
 
     public function show($id)
@@ -46,9 +48,14 @@ class PackageController extends Controller
 
     public function destroy($id)
     {
-        if (!$this->service->deletePackage($id)) {
-            return response()->json(['message' => 'Erro ao deletar ou pacote não encontrado'], 400);
+        $package = $this->service->findPackage($id);
+
+        if (!$package) {
+            return response()->json(['message' => 'Pacote não encontrado'], 404);
         }
+
+        $this->service->deletePackage($id);
+
         return response()->json(['message' => 'Pacote deletado com sucesso']);
     }
     

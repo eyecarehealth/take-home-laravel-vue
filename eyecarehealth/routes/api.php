@@ -20,6 +20,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/exams', [ExamController::class, 'index']);
 Route::get('/exams/groups', [ExamController::class, 'getGroups']);
+Route::apiResource('exams', ExamController::class);
 Route::apiResource('packages', PackageController::class);

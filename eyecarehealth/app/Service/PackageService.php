@@ -3,7 +3,6 @@
 namespace App\Service;
 
 use App\Repositories\Contracts\PackageRepositoryInterface;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 class PackageService
@@ -13,11 +12,6 @@ class PackageService
     public function __construct(PackageRepositoryInterface $repository)
     {
         $this->repository = $repository;
-    }
-
-    public function getAllPackages(): Collection
-    {
-        return $this->repository->all();
     }
 
     public function getPackages(int $perPage, ?string $query = null)

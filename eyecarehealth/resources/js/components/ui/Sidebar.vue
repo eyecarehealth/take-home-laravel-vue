@@ -5,9 +5,15 @@
         </div>
         <ul class="nav nav-pills flex-column mb-auto">
              <li class="nav-item mb-2">
-                <a href="#" class="nav-link active d-flex align-items-center py-3 shadow-sm">
-                    <i class="bi bi-grid-fill me-3 fs-5"></i>
+                <a href="/" class="nav-link d-flex align-items-center py-3 shadow-sm" :class="{ active: currentPath === '/' }">
+                    <i class="bi bi-file-medical me-3 fs-5"></i>
                     <span class="fs-6 fw-bold">Consulta</span>
+                </a>
+             </li>
+            <li class="nav-item mb-2">
+                <a href="/exams" class="nav-link d-flex align-items-center py-3 shadow-sm" :class="{ active: currentPath === '/exams' }">
+                    <i class="bi bi-grid-fill me-3 fs-5"></i>
+                    <span class="fs-6 fw-bold">Exames</span>
                 </a>
              </li>
         </ul>
@@ -21,6 +27,11 @@ export default {
         isOpen: {
             type: Boolean,
             default: false
+        }
+    },
+    data() {
+        return {
+            currentPath: window.location.pathname
         }
     }
 }
@@ -59,7 +70,6 @@ export default {
     color: #fff !important;
     box-shadow: 0 4px 12px rgba(48, 91, 242, 0.3);
 }
-
 .nav-link {
     color: #aeb4d1 !important;
     transition: all 0.2s;

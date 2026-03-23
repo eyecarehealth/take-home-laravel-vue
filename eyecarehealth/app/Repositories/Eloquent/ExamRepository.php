@@ -19,7 +19,7 @@ class ExamRepository implements ExamRepositoryInterface
 
     public function all(): Collection
     {
-        return $this->model->all();
+        return $this->model->orderBy('name')->get();
     }
 
     public function find(int $id): ?Model
@@ -51,6 +51,15 @@ class ExamRepository implements ExamRepositoryInterface
         }
 
         return $exam->delete();
+    }
+
+    public function paginate(int $perPage, ?string $query = null)
+    {
+        $builder = $this->model->newQuery();
+        if ($query) {
+            $builder->where('name', 'like', "%{$query}%");
+        }
+        return $builder->paginate($perPage);
     }
 
     public function getGroups(): array

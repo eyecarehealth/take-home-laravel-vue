@@ -39,7 +39,7 @@ class PackageRepository implements PackageRepositoryInterface
     {
         $package = $this->model->create($data);
         
-        if (isset($data['exams'])) {
+        if (array_key_exists('exams', $data)) {
             $package->exams()->sync($data['exams']);
         }
         return $package;

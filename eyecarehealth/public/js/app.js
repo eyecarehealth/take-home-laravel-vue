@@ -5147,6 +5147,75 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js"
+/*!*************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'ExamFormModal',
+  props: {
+    exam: {
+      type: Object,
+      "default": null
+    },
+    zIndex: {
+      type: Number,
+      "default": 1060
+    }
+  },
+  data: function data() {
+    return {
+      form: {
+        name: '',
+        laterality: '',
+        group: 'Individual',
+        comment: ''
+      },
+      saving: false
+    };
+  },
+  computed: {
+    isEditing: function isEditing() {
+      return !!this.exam;
+    }
+  },
+  mounted: function mounted() {
+    if (this.isEditing) {
+      this.form.name = this.exam.name;
+      this.form.laterality = this.exam.laterality || '';
+      this.form.group = this.exam.group || 'Individual';
+      this.form.comment = this.exam.comment || '';
+    }
+  },
+  methods: {
+    save: function save() {
+      var _this = this;
+      this.saving = true;
+      var request = this.isEditing ? axios__WEBPACK_IMPORTED_MODULE_0___default().put("/api/exams/".concat(this.exam.id), this.form) : axios__WEBPACK_IMPORTED_MODULE_0___default().post('/api/exams', this.form);
+      request.then(function () {
+        _this.$emit('saved');
+        _this.$emit('close');
+      })["catch"](function (error) {
+        console.error(error);
+      })["finally"](function () {
+        _this.saving = false;
+      });
+    }
+  }
+});
+
+/***/ },
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=script&lang=js"
 /*!****************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=script&lang=js ***!
@@ -5163,13 +5232,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js");
 /* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _ui_ConfirmationModal_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../ui/ConfirmationModal.vue */ "./resources/js/components/ui/ConfirmationModal.vue");
+/* harmony import */ var _PackageFormModal_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./PackageFormModal.vue */ "./resources/js/components/exams/PackageFormModal.vue");
+
 
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
   name: 'ExamPackageModal',
   components: {
-    ConfirmationModal: _ui_ConfirmationModal_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    ConfirmationModal: _ui_ConfirmationModal_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    PackageFormModal: _PackageFormModal_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
   data: function data() {
     return {
@@ -5183,7 +5255,9 @@ __webpack_require__.r(__webpack_exports__);
       showConfirmation: false,
       confirmationTitle: '',
       confirmationMessage: '',
-      confirmationCallback: null
+      confirmationCallback: null,
+      showPackageForm: false,
+      editingPackage: null
     };
   },
   computed: {
@@ -5249,10 +5323,19 @@ __webpack_require__.r(__webpack_exports__);
       }
     },
     createPackage: function createPackage() {
-      //
+      this.editingPackage = null;
+      this.showPackageForm = true;
     },
     editPackage: function editPackage(pkg) {
-      //
+      this.editingPackage = pkg;
+      this.showPackageForm = true;
+    },
+    closePackageForm: function closePackageForm() {
+      this.showPackageForm = false;
+      this.editingPackage = null;
+    },
+    onPackageSaved: function onPackageSaved() {
+      this.fetchPackages(this.currentPage);
     },
     deletePackage: function deletePackage(pkg) {
       var _this2 = this;
@@ -5283,6 +5366,139 @@ __webpack_require__.r(__webpack_exports__);
     },
     closeConfirmation: function closeConfirmation() {
       this.showConfirmation = false;
+    }
+  }
+});
+
+/***/ },
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js"
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js ***!
+  \****************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'PackageFormModal',
+  props: {
+    "package": {
+      type: Object,
+      "default": null
+    },
+    zIndex: {
+      type: Number,
+      "default": 1060
+    }
+  },
+  data: function data() {
+    return {
+      availableExams: [],
+      form: {
+        name: '',
+        observations: '',
+        exams: []
+      },
+      examInput: {
+        examId: '',
+        laterality: '',
+        comment: ''
+      },
+      saving: false
+    };
+  },
+  computed: {
+    isEditing: function isEditing() {
+      return !!this["package"];
+    }
+  },
+  mounted: function mounted() {
+    this.fetchExams();
+    if (this.isEditing) {
+      this.form.name = this["package"].name;
+      this.form.observations = this["package"].observations || '';
+      this.form.exams = (this["package"].exams || []).map(function (e) {
+        return {
+          id: e.id,
+          name: e.name,
+          laterality: e.laterality || '',
+          comment: e.comment || ''
+        };
+      });
+    }
+  },
+  methods: {
+    fetchExams: function fetchExams() {
+      var _this = this;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('/api/exams').then(function (_ref) {
+        var data = _ref.data;
+        _this.availableExams = data;
+      })["catch"](function (error) {
+        console.error(error);
+      });
+    },
+    onExamSelect: function onExamSelect() {
+      var _this2 = this;
+      var exam = this.availableExams.find(function (e) {
+        return e.id === _this2.examInput.examId;
+      });
+      if (!exam) return;
+      this.examInput.laterality = exam.laterality || '';
+      this.examInput.comment = exam.comment || '';
+    },
+    addExam: function addExam() {
+      var _this3 = this;
+      var exam = this.availableExams.find(function (e) {
+        return e.id === _this3.examInput.examId;
+      });
+      if (!exam) return;
+      this.form.exams.push({
+        id: exam.id,
+        name: exam.name,
+        laterality: this.examInput.laterality,
+        comment: this.examInput.comment
+      });
+      this.examInput.examId = '';
+      this.examInput.laterality = '';
+      this.examInput.comment = '';
+    },
+    removeExam: function removeExam(index) {
+      this.form.exams.splice(index, 1);
+    },
+    lateralityLabel: function lateralityLabel(value) {
+      var map = {
+        AO: 'Ambos os olhos',
+        OD: 'Olho Direito',
+        OE: 'Olho Esquerdo'
+      };
+      return map[value] || value;
+    },
+    save: function save() {
+      var _this4 = this;
+      this.saving = true;
+      var payload = {
+        name: this.form.name,
+        observations: this.form.observations,
+        exams: this.form.exams.map(function (e) {
+          return e.id;
+        })
+      };
+      var request = this.isEditing ? axios__WEBPACK_IMPORTED_MODULE_0___default().put("/api/packages/".concat(this["package"].id), payload) : axios__WEBPACK_IMPORTED_MODULE_0___default().post('/api/packages', payload);
+      request.then(function () {
+        _this4.$emit('saved');
+        _this4.$emit('close');
+      })["catch"](function (error) {
+        console.error(error);
+      })["finally"](function () {
+        _this4.saving = false;
+      });
     }
   }
 });
@@ -5338,6 +5554,11 @@ __webpack_require__.r(__webpack_exports__);
       type: Boolean,
       "default": false
     }
+  },
+  data: function data() {
+    return {
+      currentPath: window.location.pathname
+    };
   }
 });
 
@@ -5447,6 +5668,7 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
   data: function data() {
     return {
       selectedExams: [],
+      selectedPackages: [],
       globalGroup: 'Grupo 1',
       availableGroups: [],
       showPackageModal: false,
@@ -5495,21 +5717,61 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
     },
     clearAll: function clearAll() {
       var _this3 = this;
-      if (this.selectedExams.length > 0) {
+      if (this.selectedExams.length > 0 || this.selectedPackages.length > 0) {
         this.showConfirmationDialog('Limpar tudo', 'Deseja remover todos os exames da lista?', function () {
           _this3.selectedExams = [];
+          _this3.selectedPackages = [];
           _this3.showToastMessage('Lista limpa com sucesso', 'success');
         });
       }
     },
+    confirmClearExams: function confirmClearExams() {
+      var _this4 = this;
+      this.showConfirmationDialog('Remover exames avulsos', 'Deseja remover todos os exames avulsos?', function () {
+        _this4.selectedExams = [];
+        _this4.showToastMessage('Exames avulsos removidos', 'success');
+      });
+    },
+    confirmRemovePackage: function confirmRemovePackage(pkgIndex) {
+      var _this5 = this;
+      var pkg = this.selectedPackages[pkgIndex];
+      this.showConfirmationDialog('Remover pacote', "Deseja remover o pacote \"".concat(pkg.name, "\"?"), function () {
+        _this5.selectedPackages.splice(pkgIndex, 1);
+        _this5.showToastMessage('Pacote removido', 'success');
+      });
+    },
+    removePackageExam: function removePackageExam(pkgIndex, examIndex) {
+      this.selectedPackages[pkgIndex].exams.splice(examIndex, 1);
+    },
+    applyPackageGroup: function applyPackageGroup(pkg) {
+      if (!pkg.group) return;
+      pkg.exams.forEach(function (exam) {
+        exam.group = pkg.group;
+      });
+    },
     openPackageModal: function openPackageModal() {
       this.showPackageModal = true;
     },
-    addPackageExams: function addPackageExams(exams) {
-      var _this4 = this;
-      if (!exams || exams.length === 0) return;
-      exams.forEach(function (exam) {
-        _this4.addExam(exam, false);
+    addPackageExams: function addPackageExams(packages) {
+      var _this6 = this;
+      if (!packages || packages.length === 0) return;
+      packages.forEach(function (pkg) {
+        _this6.selectedPackages.push({
+          id: pkg.id,
+          name: pkg.name,
+          observations: pkg.observations || '',
+          group: '',
+          exams: (pkg.exams || []).map(function (e) {
+            return {
+              localId: Math.random().toString(36).substr(2, 9),
+              id: e.id,
+              name: e.name,
+              laterality: e.laterality || '',
+              comment: e.comment || '',
+              group: 'Grupo 1'
+            };
+          })
+        });
       });
       this.showToastMessage('Pacote adicionado com sucesso', 'success');
       this.showPackageModal = false;
@@ -5533,14 +5795,197 @@ function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e 
       this.confirmationCallback = null;
     },
     showToastMessage: function showToastMessage(message) {
-      var _this5 = this;
+      var _this7 = this;
       var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'success';
       this.toastMessage = message;
       this.toastType = type;
       this.showToast = true;
       setTimeout(function () {
-        _this5.showToast = false;
+        _this7.showToast = false;
       }, 3000);
+    }
+  }
+});
+
+/***/ },
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=script&lang=js"
+/*!******************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=script&lang=js ***!
+  \******************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js");
+/* harmony import */ var lodash__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _layouts_MainLayout_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../layouts/MainLayout.vue */ "./resources/js/layouts/MainLayout.vue");
+/* harmony import */ var _components_exams_ExamFormModal_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../components/exams/ExamFormModal.vue */ "./resources/js/components/exams/ExamFormModal.vue");
+/* harmony import */ var _components_ui_ConfirmationModal_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../components/ui/ConfirmationModal.vue */ "./resources/js/components/ui/ConfirmationModal.vue");
+/* harmony import */ var _components_ui_ToastNotification_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../components/ui/ToastNotification.vue */ "./resources/js/components/ui/ToastNotification.vue");
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  name: 'ExamsPage',
+  components: {
+    MainLayout: _layouts_MainLayout_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    ExamFormModal: _components_exams_ExamFormModal_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    ConfirmationModal: _components_ui_ConfirmationModal_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    ToastNotification: _components_ui_ToastNotification_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
+  },
+  data: function data() {
+    return {
+      exams: [],
+      searchQuery: '',
+      currentPage: 1,
+      totalPages: 1,
+      loading: false,
+      limit: 10,
+      showForm: false,
+      editingExam: null,
+      showConfirmation: false,
+      confirmationTitle: '',
+      confirmationMessage: '',
+      confirmationCallback: null,
+      showToast: false,
+      toastMessage: '',
+      toastType: 'success'
+    };
+  },
+  computed: {
+    visiblePages: function visiblePages() {
+      var pages = [];
+      var start = Math.max(1, this.currentPage - 2);
+      var end = Math.min(this.totalPages, start + 4);
+      if (end - start < 4) {
+        start = Math.max(1, end - 4);
+      }
+      for (var i = start; i <= end; i++) {
+        pages.push(i);
+      }
+      return pages;
+    }
+  },
+  mounted: function mounted() {
+    this.fetchExams();
+  },
+  methods: {
+    fetchExams: function fetchExams() {
+      var _this = this;
+      var page = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+      this.loading = true;
+      this.currentPage = page;
+      axios__WEBPACK_IMPORTED_MODULE_0___default().get('/api/exams', {
+        params: {
+          page: this.currentPage,
+          limit: this.limit,
+          search: this.searchQuery
+        }
+      }).then(function (_ref) {
+        var data = _ref.data;
+        _this.exams = data.data;
+        _this.currentPage = data.current_page;
+        _this.totalPages = data.last_page;
+      })["catch"](function (error) {
+        console.error(error);
+      })["finally"](function () {
+        _this.loading = false;
+      });
+    },
+    debounceSearch: lodash__WEBPACK_IMPORTED_MODULE_1___default().debounce(function () {
+      this.fetchExams(1);
+    }, 500),
+    changePage: function changePage(page) {
+      if (page >= 1 && page <= this.totalPages) {
+        this.fetchExams(page);
+      }
+    },
+    lateralityLabel: function lateralityLabel(value) {
+      var map = {
+        AO: 'Ambos os Olhos',
+        OD: 'Olho Direito',
+        OE: 'Olho Esquerdo'
+      };
+      return map[value] || '-';
+    },
+    openCreate: function openCreate() {
+      this.editingExam = null;
+      this.showForm = true;
+    },
+    openEdit: function openEdit(exam) {
+      this.editingExam = exam;
+      this.showForm = true;
+    },
+    closeForm: function closeForm() {
+      this.showForm = false;
+      this.editingExam = null;
+    },
+    onSaved: function onSaved() {
+      this.fetchExams(this.currentPage);
+      this.showToastMessage('Exame salvo com sucesso', 'success');
+    },
+    deleteExam: function deleteExam(exam) {
+      var _this2 = this;
+      axios__WEBPACK_IMPORTED_MODULE_0___default()["delete"]("/api/exams/".concat(exam.id)).then(function () {
+        _this2.fetchExams(_this2.currentPage);
+        _this2.showToastMessage('Exame excluído com sucesso', 'success');
+      })["catch"](function (error) {
+        if (error.response && error.response.status === 409) {
+          var packages = error.response.data.packages;
+          var list = packages.join(', ');
+          _this2.showConfirmationDialog('Exame vinculado a pacotes', "Este exame est\xE1 vinculado ao(s) pacote(s): ".concat(list, ". Deseja desvincular e excluir o exame?"), function () {
+            return _this2.forceDeleteExam(exam);
+          });
+        } else {
+          _this2.showToastMessage('Erro ao excluir exame', 'error');
+        }
+      });
+    },
+    forceDeleteExam: function forceDeleteExam(exam) {
+      var _this3 = this;
+      axios__WEBPACK_IMPORTED_MODULE_0___default()["delete"]("/api/exams/".concat(exam.id), {
+        params: {
+          force: true
+        }
+      }).then(function () {
+        _this3.fetchExams(_this3.currentPage);
+        _this3.showToastMessage('Exame excluído com sucesso', 'success');
+      })["catch"](function () {
+        _this3.showToastMessage('Erro ao excluir exame', 'error');
+      });
+    },
+    showConfirmationDialog: function showConfirmationDialog(title, message, callback) {
+      this.confirmationTitle = title;
+      this.confirmationMessage = message;
+      this.confirmationCallback = callback;
+      this.showConfirmation = true;
+    },
+    confirmAction: function confirmAction() {
+      if (this.confirmationCallback) {
+        this.confirmationCallback();
+      }
+      this.closeConfirmation();
+    },
+    closeConfirmation: function closeConfirmation() {
+      this.showConfirmation = false;
+      this.confirmationTitle = '';
+      this.confirmationMessage = '';
+      this.confirmationCallback = null;
+    },
+    showToastMessage: function showToastMessage(message) {
+      var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'success';
+      this.toastMessage = message;
+      this.toastType = type;
+      this.showToast = true;
     }
   }
 });
@@ -5634,6 +6079,225 @@ render._withStripped = true;
 
 /***/ },
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4"
+/*!************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4 ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", {
+    staticClass: "modal fade show",
+    style: {
+      display: "block",
+      background: "rgba(0,0,0,0.5)",
+      zIndex: _vm.zIndex
+    },
+    attrs: {
+      tabindex: "-1",
+      role: "dialog"
+    }
+  }, [_c("div", {
+    staticClass: "modal-dialog modal-dialog-centered",
+    staticStyle: {
+      "max-width": "520px"
+    }
+  }, [_c("div", {
+    staticClass: "modal-content border-0 shadow"
+  }, [_c("div", {
+    staticClass: "modal-header border-bottom-0 pb-0"
+  }, [_c("h5", {
+    staticClass: "modal-title fw-bold text-primary"
+  }, [_vm._v("\n                    " + _vm._s(_vm.isEditing ? "Editar Exame" : "Novo Exame") + "\n                ")]), _vm._v(" "), _c("button", {
+    staticClass: "btn-close",
+    attrs: {
+      type: "button"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$emit("close");
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "modal-body"
+  }, [_c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Nome")]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.name,
+      expression: "form.name"
+    }],
+    staticClass: "form-control",
+    attrs: {
+      type: "text",
+      placeholder: "Nome do exame"
+    },
+    domProps: {
+      value: _vm.form.name
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "name", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Lateralidade")]), _vm._v(" "), _c("select", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.laterality,
+      expression: "form.laterality"
+    }],
+    staticClass: "form-select",
+    on: {
+      change: function change($event) {
+        var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+          return o.selected;
+        }).map(function (o) {
+          var val = "_value" in o ? o._value : o.value;
+          return val;
+        });
+        _vm.$set(_vm.form, "laterality", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+      }
+    }
+  }, [_c("option", {
+    attrs: {
+      value: ""
+    }
+  }, [_vm._v("Nenhuma")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "AO"
+    }
+  }, [_vm._v("Ambos os Olhos")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "OD"
+    }
+  }, [_vm._v("Olho Direito")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "OE"
+    }
+  }, [_vm._v("Olho Esquerdo")])])]), _vm._v(" "), _c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Grupo")]), _vm._v(" "), _c("select", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.group,
+      expression: "form.group"
+    }],
+    staticClass: "form-select",
+    on: {
+      change: function change($event) {
+        var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+          return o.selected;
+        }).map(function (o) {
+          var val = "_value" in o ? o._value : o.value;
+          return val;
+        });
+        _vm.$set(_vm.form, "group", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+      }
+    }
+  }, [_c("option", {
+    attrs: {
+      value: "Individual"
+    }
+  }, [_vm._v("Individual")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "Grupo 1"
+    }
+  }, [_vm._v("Grupo 1")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "Grupo 2"
+    }
+  }, [_vm._v("Grupo 2")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "Grupo 3"
+    }
+  }, [_vm._v("Grupo 3")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "Grupo 4"
+    }
+  }, [_vm._v("Grupo 4")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "Grupo 5"
+    }
+  }, [_vm._v("Grupo 5")])])]), _vm._v(" "), _c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Comentário")]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.comment,
+      expression: "form.comment"
+    }],
+    staticClass: "form-control",
+    attrs: {
+      type: "text",
+      placeholder: "Comentário padrão"
+    },
+    domProps: {
+      value: _vm.form.comment
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "comment", $event.target.value);
+      }
+    }
+  })])]), _vm._v(" "), _c("div", {
+    staticClass: "modal-footer border-top-0 pt-0"
+  }, [_c("button", {
+    staticClass: "btn btn-light text-secondary fw-bold",
+    attrs: {
+      type: "button"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$emit("close");
+      }
+    }
+  }, [_vm._v("Cancelar")]), _vm._v(" "), _c("button", {
+    staticClass: "btn btn-primary fw-bold px-4",
+    attrs: {
+      type: "button",
+      disabled: _vm.saving || !_vm.form.name || !_vm.form.group
+    },
+    on: {
+      click: _vm.save
+    }
+  }, [_vm.saving ? _c("span", {
+    staticClass: "spinner-border spinner-border-sm me-2",
+    attrs: {
+      role: "status"
+    }
+  }) : _vm._e(), _vm._v("\n                    Salvar\n                ")])])])])]);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ },
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true"
 /*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true ***!
@@ -5669,7 +6333,7 @@ var render = function render() {
   }, [_c("div", {
     staticClass: "modal-header border-bottom-0 pb-0"
   }, [_c("h5", {
-    staticClass: "modal-title fw-bold text-primary"
+    staticClass: "modal-title fw-bold"
   }, [_vm._v("Pacote de exames")]), _vm._v(" "), _c("button", {
     staticClass: "btn-close",
     attrs: {
@@ -5838,6 +6502,15 @@ var render = function render() {
       cancel: _vm.closeConfirmation,
       confirm: _vm.confirmAction
     }
+  }) : _vm._e(), _vm._v(" "), _vm.showPackageForm ? _c("package-form-modal", {
+    attrs: {
+      "package": _vm.editingPackage,
+      zIndex: 1070
+    },
+    on: {
+      close: _vm.closePackageForm,
+      saved: _vm.onPackageSaved
+    }
   }) : _vm._e()], 1);
 };
 var staticRenderFns = [function () {
@@ -5864,6 +6537,263 @@ var staticRenderFns = [function () {
   }, [_vm._v("Pacote de Exame")]), _vm._v(" "), _c("th", [_vm._v("Observação")]), _vm._v(" "), _c("th", {
     staticStyle: {
       width: "100px"
+    }
+  })])]);
+}];
+render._withStripped = true;
+
+
+/***/ },
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true"
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", {
+    staticClass: "modal fade show",
+    style: {
+      display: "block",
+      background: "rgba(0,0,0,0.5)",
+      zIndex: _vm.zIndex
+    },
+    attrs: {
+      tabindex: "-1",
+      role: "dialog"
+    }
+  }, [_c("div", {
+    staticClass: "modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable",
+    staticStyle: {
+      "max-width": "750px"
+    }
+  }, [_c("div", {
+    staticClass: "modal-content border-0 shadow"
+  }, [_c("div", {
+    staticClass: "modal-header border-bottom-0 pb-0"
+  }, [_c("h5", {
+    staticClass: "modal-title fw-bold"
+  }, [_vm._v("\n                    " + _vm._s(_vm.isEditing ? "Editar pacote de exames" : "Criar novo pacote de exames") + "\n                ")]), _vm._v(" "), _c("button", {
+    staticClass: "btn-close",
+    attrs: {
+      type: "button"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$emit("close");
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "modal-body"
+  }, [_c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Nome do Pacote de Exames")]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.name,
+      expression: "form.name"
+    }],
+    staticClass: "form-control",
+    attrs: {
+      type: "text",
+      placeholder: "Nome"
+    },
+    domProps: {
+      value: _vm.form.name
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "name", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "mb-4"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Observação")]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.observations,
+      expression: "form.observations"
+    }],
+    staticClass: "form-control",
+    attrs: {
+      type: "text",
+      placeholder: "Observação"
+    },
+    domProps: {
+      value: _vm.form.observations
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "observations", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "mb-3"
+  }, [_c("label", {
+    staticClass: "form-label fw-bold small"
+  }, [_vm._v("Exames")]), _vm._v(" "), _c("select", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.examInput.examId,
+      expression: "examInput.examId"
+    }],
+    staticClass: "form-select mb-2",
+    on: {
+      change: [function ($event) {
+        var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+          return o.selected;
+        }).map(function (o) {
+          var val = "_value" in o ? o._value : o.value;
+          return val;
+        });
+        _vm.$set(_vm.examInput, "examId", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+      }, _vm.onExamSelect]
+    }
+  }, [_c("option", {
+    attrs: {
+      value: "",
+      disabled: ""
+    }
+  }), _vm._v(" "), _vm._l(_vm.availableExams, function (exam) {
+    return _c("option", {
+      key: exam.id,
+      domProps: {
+        value: exam.id
+      }
+    }, [_vm._v("\n                            " + _vm._s(exam.name) + "\n                        ")]);
+  })], 2), _vm._v(" "), _c("select", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.examInput.laterality,
+      expression: "examInput.laterality"
+    }],
+    staticClass: "form-select mb-2",
+    on: {
+      change: function change($event) {
+        var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+          return o.selected;
+        }).map(function (o) {
+          var val = "_value" in o ? o._value : o.value;
+          return val;
+        });
+        _vm.$set(_vm.examInput, "laterality", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+      }
+    }
+  }, [_c("option", {
+    attrs: {
+      value: "",
+      disabled: ""
+    }
+  }, [_vm._v("Selecionar Lateralidade")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "AO"
+    }
+  }, [_vm._v("Ambos os olhos")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "OD"
+    }
+  }, [_vm._v("Olho Direito")]), _vm._v(" "), _c("option", {
+    attrs: {
+      value: "OE"
+    }
+  }, [_vm._v("Olho Esquerdo")])]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.examInput.comment,
+      expression: "examInput.comment"
+    }],
+    staticClass: "form-control mb-3",
+    attrs: {
+      type: "text",
+      placeholder: "Insira um comentário"
+    },
+    domProps: {
+      value: _vm.examInput.comment
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.examInput, "comment", $event.target.value);
+      }
+    }
+  }), _vm._v(" "), _c("div", {
+    staticClass: "d-flex justify-content-end"
+  }, [_c("button", {
+    staticClass: "btn btn-primary fw-bold px-4",
+    attrs: {
+      disabled: !_vm.examInput.examId
+    },
+    on: {
+      click: _vm.addExam
+    }
+  }, [_vm._v("\n                            Adicionar Exame\n                        ")])])]), _vm._v(" "), _vm.form.exams.length > 0 ? _c("div", {
+    staticClass: "table-responsive"
+  }, [_c("table", {
+    staticClass: "table align-middle"
+  }, [_vm._m(0), _vm._v(" "), _c("tbody", _vm._l(_vm.form.exams, function (item, index) {
+    return _c("tr", {
+      key: index
+    }, [_c("td", {
+      staticClass: "fw-bold"
+    }, [_vm._v(_vm._s(item.name))]), _vm._v(" "), _c("td", {
+      staticClass: "text-muted small"
+    }, [_vm._v(_vm._s(_vm.lateralityLabel(item.laterality)))]), _vm._v(" "), _c("td", {
+      staticClass: "text-muted small"
+    }, [_vm._v(_vm._s(item.comment))]), _vm._v(" "), _c("td", {
+      staticClass: "text-end"
+    }, [_c("i", {
+      staticClass: "bi bi-trash text-danger cursor-pointer",
+      on: {
+        click: function click($event) {
+          return _vm.removeExam(index);
+        }
+      }
+    })])]);
+  }), 0)])]) : _vm._e()]), _vm._v(" "), _c("div", {
+    staticClass: "modal-footer border-top-0 pt-0"
+  }, [_c("button", {
+    staticClass: "btn btn-primary px-4 fw-bold",
+    attrs: {
+      disabled: _vm.saving || _vm.form.exams.length === 0 || !_vm.form.name
+    },
+    on: {
+      click: _vm.save
+    }
+  }, [_vm.saving ? _c("span", {
+    staticClass: "spinner-border spinner-border-sm me-2",
+    attrs: {
+      role: "status"
+    }
+  }) : _vm._e(), _vm._v("\n                    Salvar Pacote\n                ")])])])])]);
+};
+var staticRenderFns = [function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("thead", [_c("tr", {
+    staticClass: "text-muted small fw-bold"
+  }, [_c("th", [_vm._v("Exames")]), _vm._v(" "), _c("th", [_vm._v("Lateralidade")]), _vm._v(" "), _c("th", [_vm._v("Comentário")]), _vm._v(" "), _c("th", {
+    staticStyle: {
+      width: "40px"
     }
   })])]);
 }];
@@ -5971,7 +6901,37 @@ var render = function render() {
     "class": {
       "mobile-open": _vm.isOpen
     }
-  }, [_vm._m(0), _vm._v(" "), _vm._m(1)]);
+  }, [_vm._m(0), _vm._v(" "), _c("ul", {
+    staticClass: "nav nav-pills flex-column mb-auto"
+  }, [_c("li", {
+    staticClass: "nav-item mb-2"
+  }, [_c("a", {
+    staticClass: "nav-link d-flex align-items-center py-3 shadow-sm",
+    "class": {
+      active: _vm.currentPath === "/"
+    },
+    attrs: {
+      href: "/"
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-file-medical me-3 fs-5"
+  }), _vm._v(" "), _c("span", {
+    staticClass: "fs-6 fw-bold"
+  }, [_vm._v("Consulta")])])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item mb-2"
+  }, [_c("a", {
+    staticClass: "nav-link d-flex align-items-center py-3 shadow-sm",
+    "class": {
+      active: _vm.currentPath === "/exams"
+    },
+    attrs: {
+      href: "/exams"
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-grid-fill me-3 fs-5"
+  }), _vm._v(" "), _c("span", {
+    staticClass: "fs-6 fw-bold"
+  }, [_vm._v("Exames")])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -5985,23 +6945,6 @@ var staticRenderFns = [function () {
       alt: "Eyecare"
     }
   })]);
-}, function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("ul", {
-    staticClass: "nav nav-pills flex-column mb-auto"
-  }, [_c("li", {
-    staticClass: "nav-item mb-2"
-  }, [_c("a", {
-    staticClass: "nav-link active d-flex align-items-center py-3 shadow-sm",
-    attrs: {
-      href: "#"
-    }
-  }, [_c("i", {
-    staticClass: "bi bi-grid-fill me-3 fs-5"
-  }), _vm._v(" "), _c("span", {
-    staticClass: "fs-6 fw-bold"
-  }, [_vm._v("Consulta")])])])]);
 }];
 render._withStripped = true;
 
@@ -6192,7 +7135,209 @@ var render = function render() {
         _vm.showToast = false;
       }
     }
-  }) : _vm._e(), _vm._v(" "), _vm.selectedExams.length > 0 ? _c("div", {
+  }) : _vm._e(), _vm._v(" "), _c("div", {
+    staticClass: "d-flex flex-column gap-3"
+  }, [_vm._l(_vm.selectedPackages, function (pkg, pkgIndex) {
+    return _c("div", {
+      key: pkg.id,
+      staticClass: "border border-primary border-2 border-dashed rounded p-3"
+    }, [_c("div", {
+      staticClass: "d-flex justify-content-between align-items-center mb-3"
+    }, [_c("span", {
+      staticClass: "fw-bold"
+    }, [_vm._v(_vm._s(pkg.name))]), _vm._v(" "), _c("div", {
+      staticClass: "d-flex gap-3 align-items-center"
+    }, [_c("div", {
+      staticClass: "d-flex align-items-center"
+    }, [_c("span", {
+      staticClass: "text-muted me-2 small fw-bold"
+    }, [_vm._v("Impressão:")]), _vm._v(" "), _c("select", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: pkg.group,
+        expression: "pkg.group"
+      }],
+      staticClass: "form-select form-select-sm border-0 bg-light fw-bold text-secondary",
+      staticStyle: {
+        width: "auto"
+      },
+      on: {
+        change: [function ($event) {
+          var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+            return o.selected;
+          }).map(function (o) {
+            var val = "_value" in o ? o._value : o.value;
+            return val;
+          });
+          _vm.$set(pkg, "group", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+        }, function ($event) {
+          return _vm.applyPackageGroup(pkg);
+        }]
+      }
+    }, [_c("option", {
+      attrs: {
+        value: ""
+      }
+    }, [_vm._v("Selecionar")]), _vm._v(" "), _vm._l(_vm.availableGroups, function (group) {
+      return _c("option", {
+        key: group,
+        domProps: {
+          value: group
+        }
+      }, [_vm._v("\n                                            " + _vm._s(group) + "\n                                        ")]);
+    })], 2)]), _vm._v(" "), _c("span", {
+      staticClass: "text-danger small fw-bold cursor-pointer",
+      on: {
+        click: function click($event) {
+          return _vm.confirmRemovePackage(pkgIndex);
+        }
+      }
+    }, [_vm._v("Remover pacote")])])]), _vm._v(" "), _c("div", {
+      staticClass: "row px-2 mb-2 text-muted fw-bold small"
+    }, [_c("div", {
+      staticClass: "col-4"
+    }, [_vm._v("Exame")]), _vm._v(" "), _c("div", {
+      staticClass: "col-2"
+    }, [_vm._v("Lateralidade")]), _vm._v(" "), _c("div", {
+      staticClass: "col-3"
+    }, [_vm._v("Comentário")]), _vm._v(" "), _c("div", {
+      staticClass: "col-2 text-center"
+    }, [_vm._v("Impressão")]), _vm._v(" "), _c("div", {
+      staticClass: "col-1"
+    })]), _vm._v(" "), _c("div", {
+      staticClass: "d-flex flex-column gap-2"
+    }, _vm._l(pkg.exams, function (exam, examIndex) {
+      return _c("div", {
+        key: exam.localId,
+        staticClass: "row px-2 py-2 align-items-center bg-white rounded border-bottom"
+      }, [_c("div", {
+        staticClass: "col-4 fw-bold text-dark"
+      }, [_vm._v(_vm._s(exam.name))]), _vm._v(" "), _c("div", {
+        staticClass: "col-2"
+      }, [_c("select", {
+        directives: [{
+          name: "model",
+          rawName: "v-model",
+          value: exam.laterality,
+          expression: "exam.laterality"
+        }],
+        staticClass: "form-select form-select-sm text-secondary",
+        on: {
+          change: function change($event) {
+            var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+              return o.selected;
+            }).map(function (o) {
+              var val = "_value" in o ? o._value : o.value;
+              return val;
+            });
+            _vm.$set(exam, "laterality", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+          }
+        }
+      }, [_c("option", {
+        attrs: {
+          value: ""
+        }
+      }, [_vm._v("Lateralidade")]), _vm._v(" "), _c("option", {
+        attrs: {
+          value: "AO"
+        }
+      }, [_vm._v("Ambos os Olhos")]), _vm._v(" "), _c("option", {
+        attrs: {
+          value: "OD"
+        }
+      }, [_vm._v("Olho Direito")]), _vm._v(" "), _c("option", {
+        attrs: {
+          value: "OE"
+        }
+      }, [_vm._v("Olho Esquerdo")])])]), _vm._v(" "), _c("div", {
+        staticClass: "col-3"
+      }, [_c("input", {
+        directives: [{
+          name: "model",
+          rawName: "v-model",
+          value: exam.comment,
+          expression: "exam.comment"
+        }],
+        staticClass: "form-control form-control-sm",
+        attrs: {
+          type: "text",
+          placeholder: "Descrever"
+        },
+        domProps: {
+          value: exam.comment
+        },
+        on: {
+          input: function input($event) {
+            if ($event.target.composing) return;
+            _vm.$set(exam, "comment", $event.target.value);
+          }
+        }
+      })]), _vm._v(" "), _c("div", {
+        staticClass: "col-2 text-center"
+      }, [_c("select", {
+        directives: [{
+          name: "model",
+          rawName: "v-model",
+          value: exam.group,
+          expression: "exam.group"
+        }],
+        staticClass: "form-select form-select-sm text-secondary",
+        on: {
+          change: function change($event) {
+            var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+              return o.selected;
+            }).map(function (o) {
+              var val = "_value" in o ? o._value : o.value;
+              return val;
+            });
+            _vm.$set(exam, "group", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+          }
+        }
+      }, _vm._l(_vm.availableGroups, function (group) {
+        return _c("option", {
+          key: group,
+          domProps: {
+            value: group
+          }
+        }, [_vm._v("\n                                            " + _vm._s(group) + "\n                                        ")]);
+      }), 0)]), _vm._v(" "), _c("div", {
+        staticClass: "col-1 text-end"
+      }, [_c("i", {
+        staticClass: "bi bi-trash text-danger cursor-pointer",
+        on: {
+          click: function click($event) {
+            return _vm.removePackageExam(pkgIndex, examIndex);
+          }
+        }
+      })])]);
+    }), 0), _vm._v(" "), _c("div", {
+      staticClass: "mt-3"
+    }, [_c("span", {
+      staticClass: "text-muted fw-bold small"
+    }, [_vm._v("Observação")]), _vm._v(" "), _c("input", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: pkg.observations,
+        expression: "pkg.observations"
+      }],
+      staticClass: "form-control form-control-sm mt-1",
+      attrs: {
+        type: "text",
+        placeholder: "Observação"
+      },
+      domProps: {
+        value: pkg.observations
+      },
+      on: {
+        input: function input($event) {
+          if ($event.target.composing) return;
+          _vm.$set(pkg, "observations", $event.target.value);
+        }
+      }
+    })])]);
+  }), _vm._v(" "), _vm.selectedExams.length > 0 ? _c("div", {
     staticClass: "border border-primary border-2 border-dashed rounded p-3"
   }, [_c("div", {
     staticClass: "d-flex justify-content-between align-items-center mb-3"
@@ -6232,9 +7377,12 @@ var render = function render() {
       domProps: {
         value: group
       }
-    }, [_vm._v("\n                                        " + _vm._s(group) + "\n                                    ")]);
+    }, [_vm._v("\n                                            " + _vm._s(group) + "\n                                        ")]);
   }), 0)]), _vm._v(" "), _c("span", {
-    staticClass: "text-danger small fw-bold cursor-pointer"
+    staticClass: "text-danger small fw-bold cursor-pointer",
+    on: {
+      click: _vm.confirmClearExams
+    }
   }, [_vm._v("Remover pacote")])])]), _vm._v(" "), _c("div", {
     staticClass: "row px-2 mb-2 text-muted fw-bold small"
   }, [_c("div", {
@@ -6320,7 +7468,7 @@ var render = function render() {
         value: exam.group,
         expression: "exam.group"
       }],
-      staticClass: "form-select form-select-sm text-secondary text-secondary",
+      staticClass: "form-select form-select-sm text-secondary",
       on: {
         change: function change($event) {
           var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
@@ -6338,7 +7486,7 @@ var render = function render() {
         domProps: {
           value: group
         }
-      }, [_vm._v("\n                                        " + _vm._s(group) + "\n                                    ")]);
+      }, [_vm._v("\n                                            " + _vm._s(group) + "\n                                        ")]);
     }), 0)]), _vm._v(" "), _c("div", {
       staticClass: "col-1 text-end"
     }, [_c("i", {
@@ -6349,7 +7497,204 @@ var render = function render() {
         }
       }
     })])]);
-  }), 0)]) : _vm._e()], 1)])])]);
+  }), 0)]) : _vm._e()], 2)], 1)])])]);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ },
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true"
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render),
+/* harmony export */   staticRenderFns: () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("main-layout", [_c("div", {
+    staticClass: "p-4"
+  }, [_c("div", {
+    staticClass: "card border-1 shadow-sm"
+  }, [_c("div", {
+    staticClass: "card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom-0"
+  }, [_c("h5", {
+    staticClass: "mb-0 fw-bold"
+  }, [_vm._v("Exames")])]), _vm._v(" "), _c("div", {
+    staticClass: "card-body"
+  }, [_c("div", {
+    staticClass: "d-flex justify-content-between gap-3 mb-4"
+  }, [_c("div", {
+    staticClass: "input-group",
+    staticStyle: {
+      "max-width": "400px"
+    }
+  }, [_c("span", {
+    staticClass: "input-group-text bg-white border-end-0"
+  }, [_c("i", {
+    staticClass: "bi bi-search text-muted"
+  })]), _vm._v(" "), _c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.searchQuery,
+      expression: "searchQuery"
+    }],
+    staticClass: "form-control border-start-0 ps-0",
+    attrs: {
+      type: "text",
+      placeholder: "Buscar exames..."
+    },
+    domProps: {
+      value: _vm.searchQuery
+    },
+    on: {
+      input: [function ($event) {
+        if ($event.target.composing) return;
+        _vm.searchQuery = $event.target.value;
+      }, _vm.debounceSearch]
+    }
+  })]), _vm._v(" "), _c("button", {
+    staticClass: "btn btn-primary fw-bold text-nowrap",
+    on: {
+      click: _vm.openCreate
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-plus-lg me-2"
+  }), _vm._v("Novo Exame\n                    ")])]), _vm._v(" "), _vm.loading ? _c("div", {
+    staticClass: "text-center py-5"
+  }, [_c("div", {
+    staticClass: "spinner-border text-primary",
+    attrs: {
+      role: "status"
+    }
+  })]) : _c("div", [_c("div", {
+    staticClass: "table-responsive"
+  }, [_c("table", {
+    staticClass: "table table-hover align-middle"
+  }, [_c("thead", [_c("tr", {
+    staticClass: "text-muted small fw-bold"
+  }, [_c("th", [_vm._v("Nome")]), _vm._v(" "), _c("th", [_vm._v("Lateralidade")]), _vm._v(" "), _c("th", [_vm._v("Grupo")]), _vm._v(" "), _c("th", [_vm._v("Comentário")]), _vm._v(" "), _c("th", {
+    staticStyle: {
+      width: "80px"
+    }
+  })])]), _vm._v(" "), _c("tbody", [_vm._l(_vm.exams, function (exam) {
+    return _c("tr", {
+      key: exam.id
+    }, [_c("td", {
+      staticClass: "fw-bold"
+    }, [_vm._v(_vm._s(exam.name))]), _vm._v(" "), _c("td", {
+      staticClass: "text-muted small"
+    }, [_vm._v(_vm._s(_vm.lateralityLabel(exam.laterality)))]), _vm._v(" "), _c("td", {
+      staticClass: "text-muted small"
+    }, [_vm._v(_vm._s(exam.group))]), _vm._v(" "), _c("td", {
+      staticClass: "text-muted small"
+    }, [_vm._v(_vm._s(exam.comment))]), _vm._v(" "), _c("td", {
+      staticClass: "text-end"
+    }, [_c("i", {
+      staticClass: "bi bi-pencil text-primary me-3 cursor-pointer",
+      on: {
+        click: function click($event) {
+          return _vm.openEdit(exam);
+        }
+      }
+    }), _vm._v(" "), _c("i", {
+      staticClass: "bi bi-trash text-danger cursor-pointer",
+      on: {
+        click: function click($event) {
+          return _vm.deleteExam(exam);
+        }
+      }
+    })])]);
+  }), _vm._v(" "), _vm.exams.length === 0 ? _c("tr", [_c("td", {
+    staticClass: "text-center py-4 text-muted",
+    attrs: {
+      colspan: "5"
+    }
+  }, [_vm._v("Nenhum exame encontrado.")])]) : _vm._e()], 2)])]), _vm._v(" "), _vm.totalPages > 1 ? _c("div", {
+    staticClass: "d-flex justify-content-end mt-3"
+  }, [_c("nav", [_c("ul", {
+    staticClass: "pagination pagination-sm mb-0"
+  }, [_c("li", {
+    staticClass: "page-item",
+    "class": {
+      disabled: _vm.currentPage === 1
+    }
+  }, [_c("button", {
+    staticClass: "page-link border-0 text-secondary",
+    on: {
+      click: function click($event) {
+        return _vm.changePage(_vm.currentPage - 1);
+      }
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-chevron-left"
+  })])]), _vm._v(" "), _vm._l(_vm.visiblePages, function (page) {
+    return _c("li", {
+      key: page,
+      staticClass: "page-item",
+      "class": {
+        active: _vm.currentPage === page
+      }
+    }, [_c("button", {
+      staticClass: "page-link border-0 rounded mx-1 fw-bold",
+      "class": _vm.currentPage === page ? "bg-primary text-white" : "text-secondary",
+      on: {
+        click: function click($event) {
+          return _vm.changePage(page);
+        }
+      }
+    }, [_vm._v("\n                                        " + _vm._s(page) + "\n                                    ")])]);
+  }), _vm._v(" "), _c("li", {
+    staticClass: "page-item",
+    "class": {
+      disabled: _vm.currentPage === _vm.totalPages
+    }
+  }, [_c("button", {
+    staticClass: "page-link border-0 text-secondary",
+    on: {
+      click: function click($event) {
+        return _vm.changePage(_vm.currentPage + 1);
+      }
+    }
+  }, [_c("i", {
+    staticClass: "bi bi-chevron-right"
+  })])])], 2)])]) : _vm._e()])])])]), _vm._v(" "), _vm.showForm ? _c("exam-form-modal", {
+    attrs: {
+      exam: _vm.editingExam
+    },
+    on: {
+      close: _vm.closeForm,
+      saved: _vm.onSaved
+    }
+  }) : _vm._e(), _vm._v(" "), _vm.showConfirmation ? _c("confirmation-modal", {
+    attrs: {
+      title: _vm.confirmationTitle,
+      message: _vm.confirmationMessage
+    },
+    on: {
+      cancel: _vm.closeConfirmation,
+      confirm: _vm.confirmAction
+    }
+  }) : _vm._e(), _vm._v(" "), _vm.showToast ? _c("toast-notification", {
+    attrs: {
+      message: _vm.toastMessage,
+      type: _vm.toastType
+    },
+    on: {
+      close: function close($event) {
+        _vm.showToast = false;
+      }
+    }
+  }) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -6384,6 +7729,7 @@ window.Vue = (__webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm.js
 // files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default))
 
 Vue.component('exam-request-page', (__webpack_require__(/*! ./pages/ExamRequest.vue */ "./resources/js/pages/ExamRequest.vue")["default"]));
+Vue.component('exams-page', (__webpack_require__(/*! ./pages/Exams.vue */ "./resources/js/pages/Exams.vue")["default"]));
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
@@ -10959,6 +12305,30 @@ ___CSS_LOADER_EXPORT___.push([module.id, "\n.modal.show[data-v-608a03ec] {\n    
 
 /***/ },
 
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css"
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.cursor-pointer[data-v-d314cf6e] {\n    cursor: pointer;\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ },
+
 /***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ui/Sidebar.vue?vue&type=style&index=0&id=ebfc9a68&scoped=true&lang=css"
 /*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ui/Sidebar.vue?vue&type=style&index=0&id=ebfc9a68&scoped=true&lang=css ***!
@@ -11025,6 +12395,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.border-dashed[data-v-7f6a9277] {\n    border-style: dashed !important;\n}\n.cursor-pointer[data-v-7f6a9277] {\n    cursor: pointer;\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ },
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css"
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.cursor-pointer[data-v-c3aa4b0a] {\n    cursor: pointer;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -28626,6 +30020,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ },
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css"
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_style_index_0_id_d314cf6e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_style_index_0_id_d314cf6e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_style_index_0_id_d314cf6e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ },
+
 /***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ui/Sidebar.vue?vue&type=style&index=0&id=ebfc9a68&scoped=true&lang=css"
 /*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/ui/Sidebar.vue?vue&type=style&index=0&id=ebfc9a68&scoped=true&lang=css ***!
@@ -28713,6 +30137,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamRequest_vue_vue_type_style_index_0_id_7f6a9277_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ },
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css"
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_style_index_0_id_c3aa4b0a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_style_index_0_id_c3aa4b0a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_style_index_0_id_c3aa4b0a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ },
 
@@ -29037,6 +30491,46 @@ component.options.__file = "resources/js/components/exams/ExamAutocomplete.vue"
 
 /***/ },
 
+/***/ "./resources/js/components/exams/ExamFormModal.vue"
+/*!*********************************************************!*\
+  !*** ./resources/js/components/exams/ExamFormModal.vue ***!
+  \*********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ExamFormModal.vue?vue&type=template&id=5a855eb4 */ "./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4");
+/* harmony import */ var _ExamFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ExamFormModal.vue?vue&type=script&lang=js */ "./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ExamFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__.render,
+  _ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) // removed by dead control flow
+{ var api; }
+component.options.__file = "resources/js/components/exams/ExamFormModal.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamPackageModal.vue"
 /*!************************************************************!*\
   !*** ./resources/js/components/exams/ExamPackageModal.vue ***!
@@ -29075,6 +30569,48 @@ var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__
 if (false) // removed by dead control flow
 { var api; }
 component.options.__file = "resources/js/components/exams/ExamPackageModal.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ },
+
+/***/ "./resources/js/components/exams/PackageFormModal.vue"
+/*!************************************************************!*\
+  !*** ./resources/js/components/exams/PackageFormModal.vue ***!
+  \************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true */ "./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true");
+/* harmony import */ var _PackageFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PackageFormModal.vue?vue&type=script&lang=js */ "./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _PackageFormModal_vue_vue_type_style_index_0_id_d314cf6e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css */ "./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _PackageFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render,
+  _PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "d314cf6e",
+  null
+  
+)
+
+/* hot reload */
+if (false) // removed by dead control flow
+{ var api; }
+component.options.__file = "resources/js/components/exams/PackageFormModal.vue"
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
 
 /***/ },
@@ -29285,6 +30821,48 @@ component.options.__file = "resources/js/pages/ExamRequest.vue"
 
 /***/ },
 
+/***/ "./resources/js/pages/Exams.vue"
+/*!**************************************!*\
+  !*** ./resources/js/pages/Exams.vue ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true */ "./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true");
+/* harmony import */ var _Exams_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Exams.vue?vue&type=script&lang=js */ "./resources/js/pages/Exams.vue?vue&type=script&lang=js");
+/* harmony import */ var _Exams_vue_vue_type_style_index_0_id_c3aa4b0a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css */ "./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+;
+
+
+/* normalize component */
+
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Exams_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render,
+  _Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  "c3aa4b0a",
+  null
+  
+)
+
+/* hot reload */
+if (false) // removed by dead control flow
+{ var api; }
+component.options.__file = "resources/js/pages/Exams.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamAutocomplete.vue?vue&type=script&lang=js"
 /*!************************************************************************************!*\
   !*** ./resources/js/components/exams/ExamAutocomplete.vue?vue&type=script&lang=js ***!
@@ -29301,6 +30879,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js"
+/*!*********************************************************************************!*\
+  !*** ./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamFormModal.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=script&lang=js");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamPackageModal.vue?vue&type=script&lang=js"
 /*!************************************************************************************!*\
   !*** ./resources/js/components/exams/ExamPackageModal.vue?vue&type=script&lang=js ***!
@@ -29314,6 +30908,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamPackageModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamPackageModal.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=script&lang=js");
  /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamPackageModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ },
+
+/***/ "./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js"
+/*!************************************************************************************!*\
+  !*** ./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js ***!
+  \************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./PackageFormModal.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=script&lang=js");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ },
 
@@ -29397,6 +31007,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./resources/js/pages/Exams.vue?vue&type=script&lang=js"
+/*!**************************************************************!*\
+  !*** ./resources/js/pages/Exams.vue?vue&type=script&lang=js ***!
+  \**************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Exams.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=script&lang=js");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamAutocomplete.vue?vue&type=template&id=b936ed66&scoped=true"
 /*!******************************************************************************************************!*\
   !*** ./resources/js/components/exams/ExamAutocomplete.vue?vue&type=template&id=b936ed66&scoped=true ***!
@@ -29414,6 +31040,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4"
+/*!***************************************************************************************!*\
+  !*** ./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4 ***!
+  \***************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamFormModal_vue_vue_type_template_id_5a855eb4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamFormModal.vue?vue&type=template&id=5a855eb4 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamFormModal.vue?vue&type=template&id=5a855eb4");
+
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true"
 /*!******************************************************************************************************!*\
   !*** ./resources/js/components/exams/ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true ***!
@@ -29427,6 +31070,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamPackageModal_vue_vue_type_template_id_608a03ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamPackageModal_vue_vue_type_template_id_608a03ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=template&id=608a03ec&scoped=true");
+
+
+/***/ },
+
+/***/ "./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true"
+/*!******************************************************************************************************!*\
+  !*** ./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true ***!
+  \******************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_template_id_d314cf6e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=template&id=d314cf6e&scoped=true");
 
 
 /***/ },
@@ -29516,6 +31176,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true"
+/*!********************************************************************************!*\
+  !*** ./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   staticRenderFns: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_template_id_c3aa4b0a_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=template&id=c3aa4b0a&scoped=true");
+
+
+/***/ },
+
 /***/ "./resources/js/components/exams/ExamAutocomplete.vue?vue&type=style&index=0&id=b936ed66&scoped=true&lang=css"
 /*!********************************************************************************************************************!*\
   !*** ./resources/js/components/exams/ExamAutocomplete.vue?vue&type=style&index=0&id=b936ed66&scoped=true&lang=css ***!
@@ -29538,6 +31215,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamPackageModal_vue_vue_type_style_index_0_id_608a03ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamPackageModal.vue?vue&type=style&index=0&id=608a03ec&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/ExamPackageModal.vue?vue&type=style&index=0&id=608a03ec&scoped=true&lang=css");
+
+
+/***/ },
+
+/***/ "./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css"
+/*!********************************************************************************************************************!*\
+  !*** ./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css ***!
+  \********************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_PackageFormModal_vue_vue_type_style_index_0_id_d314cf6e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/style-loader/dist/cjs.js!../../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/components/exams/PackageFormModal.vue?vue&type=style&index=0&id=d314cf6e&scoped=true&lang=css");
 
 
 /***/ },
@@ -29577,6 +31267,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_ExamRequest_vue_vue_type_style_index_0_id_7f6a9277_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./ExamRequest.vue?vue&type=style&index=0&id=7f6a9277&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/ExamRequest.vue?vue&type=style&index=0&id=7f6a9277&scoped=true&lang=css");
+
+
+/***/ },
+
+/***/ "./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css"
+/*!**********************************************************************************************!*\
+  !*** ./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css ***!
+  \**********************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Exams_vue_vue_type_style_index_0_id_c3aa4b0a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/pages/Exams.vue?vue&type=style&index=0&id=c3aa4b0a&scoped=true&lang=css");
 
 
 /***/ },
