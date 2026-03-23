@@ -7,7 +7,7 @@
              <li class="nav-item mb-2">
                 <a href="#" class="nav-link active d-flex align-items-center py-3 shadow-sm">
                     <i class="bi bi-grid-fill me-3 fs-5"></i>
-                    <span class="fs-6 fw-bold">Dashboard</span>
+                    <span class="fs-6 fw-bold">Consulta</span>
                 </a>
              </li>
         </ul>

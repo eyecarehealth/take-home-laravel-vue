@@ -39,4 +39,9 @@ class ExamService
     {
         return $this->repository->find($id);
     }
+
+    public function getExamGroups(): array
+    {
+        return $this->repository->getGroups();
+    }
 }

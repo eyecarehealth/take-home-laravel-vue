@@ -3,14 +3,10 @@
     <div class="sidebar-overlay" :class="{ 'show': isSidebarOpen }" @click="isSidebarOpen = false"></div>
     <Sidebar :is-open="isSidebarOpen" :class="{ 'mobile-open': isSidebarOpen }" />
     <div class="content-wrapper">
-      <header class="topbar d-flex align-items-center justify-content-between px-4 bg-white border-bottom sticky-top shadow-sm">
-        <div class="d-flex align-items-center gap-3">
-            <button class="btn btn-light d-lg-none " @click="isSidebarOpen = !isSidebarOpen">
-                <i class="bi bi-list fs-4"></i>
-            </button>
-        </div>
-      </header>
       <main class="p-4">
+        <button class="btn btn-light d-lg-none mb-3" @click="isSidebarOpen = !isSidebarOpen">
+            <i class="bi bi-list fs-4"></i>
+        </button>
         <slot></slot>
       </main>
     </div>
@@ -36,8 +32,6 @@ export default {
 <style scoped>
 .main-wrapper {
   display: flex;
-  min-height: 100vh;
-  background-color: #f5f6fa;
 }
 
 .content-wrapper {
@@ -50,11 +44,6 @@ export default {
         margin-left: 280px;
         width: calc(100% - 280px);
     }
-}
-
-.topbar {
-    height: 70px;
-    z-index: 999;
 }
 
 .sidebar-overlay {

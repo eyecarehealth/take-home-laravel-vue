@@ -6,6 +6,7 @@ use App\Models\Exam;
 use App\Repositories\Contracts\ExamRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class ExamRepository implements ExamRepositoryInterface
 {
@@ -48,6 +49,18 @@ class ExamRepository implements ExamRepositoryInterface
         if (!$exam) {
             return false;
         }
+
         return $exam->delete();
+    }
+
+    public function getGroups(): array
+    {
+        $type = DB::select("SHOW COLUMNS FROM exams WHERE Field = 'group'")[0]->Type;
+        
+        preg_match('/^enum\((.*)\)$/', $type, $matches);
+        
+        return array_map(function($value){
+            return trim($value, "'");
+        }, explode(',', $matches[1]));
     }
 }

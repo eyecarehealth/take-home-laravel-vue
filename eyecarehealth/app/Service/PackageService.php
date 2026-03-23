@@ -20,6 +20,11 @@ class PackageService
         return $this->repository->all();
     }
 
+    public function getPackages(int $perPage, ?string $query = null)
+    {
+        return $this->repository->paginate($perPage, $query);
+    }
+
     public function createPackage(array $data): Model
     {
         return $this->repository->create($data);

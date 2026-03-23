@@ -19,7 +19,15 @@ class PackageRepository implements PackageRepositoryInterface
     public function all(): Collection
     {
         return $this->model->with('exams')->get();
+    }
 
+    public function paginate(int $perPage, ?string $query = null)
+    {
+        $builder = $this->model->with('exams');
+        if ($query) {
+            $builder->where('name', 'like', "%{$query}%");
+        }
+        return $builder->paginate($perPage);
     }
 
     public function find(int $id): ?Model

@@ -15,9 +15,11 @@ class PackageController extends Controller
         $this->service = $service;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        return response()->json($this->service->getAllPackages());
+        $query = $request->get('search');
+        $perPage = $request->get('limit', 10);
+        return response()->json($this->service->getPackages($perPage, $query));
     }
 
     public function store(StorePackageRequest $request)

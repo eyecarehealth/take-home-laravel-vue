@@ -26,7 +26,7 @@ class StoreExamRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'laterality' => ['nullable', Rule::in(['OD', 'OS', 'OU'])],
+            'laterality' => ['nullable', Rule::in(['OD', 'OE', 'AO'])],
             'group' => ['required', Rule::in(['Individual', 'Grupo 1', 'Grupo 2', 'Grupo 3', 'Grupo 4', 'Grupo 5'])],
             'comment' => 'required|string',
         ];

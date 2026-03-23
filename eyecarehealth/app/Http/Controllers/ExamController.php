@@ -20,6 +20,12 @@ class ExamController extends Controller
         $exams = $this->service->getAllExams();
         return response()->json($exams);
     }
+    
+    public function getGroups()
+    {
+        $groups = $this->service->getExamGroups();
+        return response()->json($groups);
+    }
 
     public function store(StoreExamRequest $request)
     {
